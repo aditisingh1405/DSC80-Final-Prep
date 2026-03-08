@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSC 80 — Lecture Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2240;
+    --navy-mid: #1a3a5c;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --sky: #e0edff;
+    --gold: #c9952a;
+    --gold-light: #f5e6c8;
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface2: #f0f4fa;
+    --border: #dde6f0;
+    --text: #1a2535;
+    --text-mid: #3d5068;
+    --text-light: #6b829a;
+    --code-bg: #eef2f8;
+    --correct: #16a34a;
+    --correct-bg: #f0fdf4;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(15,34,64,0.08);
+    --shadow-lg: 0 8px 32px rgba(15,34,64,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200; background: rgba(255,255,255,0.1); }
+  #progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.1s; }
+
+  /* ── HEADER ── */
+  .site-header { background: var(--navy); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 20px; }
+  .header-badge { background: var(--gold); color: var(--navy); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+  .header-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: white; letter-spacing: 0.01em; }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-left: auto; white-space: nowrap; }
+  .header-nav { display: flex; gap: 8px; }
+  .header-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.15s; }
+  .header-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  /* ── HERO ── */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a3560 60%, #1e4a7a 100%); padding: 72px 32px 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(37,99,235,0.25), transparent); }
+  .hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+  .hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 6vw, 58px); color: white; line-height: 1.1; margin-bottom: 12px; }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle { font-size: 16px; color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto 32px; }
+  .hero-meta { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: white; display: block; }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── SEARCH ── */
+  .search-wrap { max-width: 900px; margin: 32px auto 0; padding: 0 24px; position: relative; z-index: 1; }
+  .search-inner { position: relative; }
+  .search-input { width: 100%; padding: 11px 16px 11px 42px; border: 1px solid var(--border); border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 14px; background: white; color: var(--text); outline: none; box-shadow: var(--shadow); }
+  .search-input:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 16px; pointer-events: none; }
+  .search-note { font-size: 12px; color: var(--text-light); margin-top: 6px; display: none; }
+  .search-note.visible { display: block; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── WEEK DIVIDER ── */
+  .week-divider { display: flex; align-items: center; gap: 14px; margin: 52px 0 20px; }
+  .week-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); white-space: nowrap; }
+  .week-line { flex: 1; height: 1px; background: var(--border); }
+  .week-topic { font-size: 12px; color: var(--text-light); white-space: nowrap; }
+
+  /* ── LECTURE CARD ── */
+  .lec-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.2s; }
+  .lec-card:hover { box-shadow: var(--shadow-lg); }
+  .lec-header { display: flex; align-items: center; cursor: pointer; padding: 0; border: none; background: none; width: 100%; text-align: left; }
+  .lec-num-block { width: 72px; flex-shrink: 0; padding: 20px 0; text-align: center; border-right: 1px solid var(--border); background: var(--surface2); align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .lec-num-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: var(--text-light); text-transform: uppercase; }
+  .lec-num-val { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); line-height: 1; }
+  .lec-title-area { flex: 1; padding: 16px 20px; }
+  .lec-topic-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; display: inline-block; margin-bottom: 5px; font-weight: 500; background: var(--sky); color: var(--blue); border: 1px solid rgba(37,99,235,0.2); }
+  .lec-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--navy); line-height: 1.2; margin-bottom: 3px; }
+  .lec-subtitle { font-size: 12.5px; color: var(--text-light); }
+  .lec-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding: 16px 16px 16px 0; flex-shrink: 0; }
+  .weight-badge { font-family: 'DM Mono', monospace; font-size: 9px; padding: 3px 8px; border-radius: 3px; border: 1px solid var(--border); color: var(--text-light); background: var(--surface); white-space: nowrap; }
+  .weight-badge.high { background: var(--gold-light); color: var(--gold); border-color: rgba(201,149,42,0.3); }
+  .lec-chevron { width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--text-light); transition: transform 0.3s, background 0.2s; flex-shrink: 0; margin-right: 14px; align-self: center; }
+  .lec-card.open .lec-chevron { transform: rotate(180deg); background: var(--navy); color: white; border-color: var(--navy); }
+
+  /* ── LECTURE BODY ── */
+  .lec-body { display: none; border-top: 1px solid var(--border); }
+  .lec-card.open .lec-body { display: block; animation: slideIn 0.2s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .lec-body-inner { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .full-col { grid-column: 1 / -1; }
+
+  /* ── SECTION HEADS ── */
+  .sec-head { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .sec-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ── CONCEPT LIST ── */
+  .concept-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .concept-item { display: flex; gap: 10px; font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+  .concept-bullet { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-light); flex-shrink: 0; margin-top: 9px; }
+
+  /* ── TERM GRID ── */
+  .term-grid { display: flex; flex-direction: column; gap: 7px; }
+  .term-row { display: flex; gap: 10px; font-size: 13px; padding: 8px 12px; border-radius: 6px; background: var(--surface2); border-left: 3px solid var(--blue); border: 1px solid var(--border); border-left: 3px solid var(--blue); }
+  .term-name { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--navy); font-weight: 500; flex-shrink: 0; min-width: 100px; padding-top: 1px; }
+  .term-def { color: var(--text-mid); font-size: 13px; }
+
+  /* ── CODE ── */
+  pre, code { font-family: 'DM Mono', monospace; font-size: 12.5px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-left: 3px solid var(--navy-mid); border-radius: 0 6px 6px 0; padding: 12px 16px; overflow-x: auto; margin: 6px 0; line-height: 1.55; color: var(--navy); white-space: pre; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; font-size: 12px; color: var(--navy-mid); }
+  .code-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; display: block; }
+
+  /* ── FORMULA BOX ── */
+  .formula-box { background: var(--sky); border: 1px solid rgba(37,99,235,0.2); border-radius: 6px; padding: 12px 16px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--navy); line-height: 1.9; }
+  .formula-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); display: block; margin-bottom: 6px; }
+
+  /* ── EXAM PATTERNS ── */
+  .exam-qs { display: flex; flex-direction: column; gap: 8px; }
+  .exam-q { padding: 9px 12px 9px 52px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; color: var(--text-mid); line-height: 1.55; position: relative; }
+  .exam-q::before { content: attr(data-src); position: absolute; left: 8px; top: 10px; font-family: 'DM Mono', monospace; font-size: 8px; color: white; background: var(--navy); padding: 2px 5px; border-radius: 3px; letter-spacing: 0.04em; }
+  .exam-q strong { color: var(--text); }
+
+  /* ── NOTE / PITFALL / TIP BOXES ── */
+  .pitfall-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; color: var(--text-mid); display: flex; gap: 10px; align-items: flex-start; }
+  .pitfall-icon { flex-shrink: 0; font-size: 14px; }
+  .note-box { background: var(--sky); border: 1px solid rgba(37,99,235,0.2); border-radius: 6px; padding: 10px 14px; font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+  .tip-box { background: var(--correct-bg); border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px 14px; font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+  /* ── CONTROLS ── */
+  .controls-bar { display: flex; justify-content: flex-end; gap: 10px; margin: 24px 0 8px; }
+  .btn { font-family: 'DM Sans', sans-serif; font-size: 12.5px; font-weight: 500; padding: 8px 18px; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; background: white; color: var(--text-mid); }
+  .btn:hover { background: var(--sky); border-color: var(--blue-light); color: var(--navy); }
+  .btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+  .btn-primary:hover { background: var(--navy-mid); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.4); text-align: center; padding: 24px; font-size: 12px; }
+  footer a { color: rgba(255,255,255,0.6); }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 12px 16px; }
+    .header-nav { display: none; }
+    .hero { padding: 48px 16px 40px; }
+    .container { padding: 0 16px 60px; }
+    .lec-body-inner { grid-template-columns: 1fr; padding: 20px; }
+    .hero-meta { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div id="progress-bar"></div></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="header-badge">DSC 80</span>
+    <span class="header-title">Lecture Study Guide</span>
+    <span class="header-sub">UC San Diego · dsc80.com</span>
+    <div class="header-nav">
+      <button class="header-btn" onclick="expandAll()">Expand All</button>
+      <button class="header-btn" onclick="collapseAll()">Collapse All</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Practice &amp; Application of Data Science</p>
+    <h1 class="hero-title">DSC 80 <span>Study Guide</span></h1>
+    <p class="hero-subtitle">Detailed notes for all 19 lectures — concepts, formulas, code patterns, and exam question types from 8 past finals.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-num">19</span><span class="hero-stat-label">Lectures</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">9</span><span class="hero-stat-label">Topics</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">8</span><span class="hero-stat-label">Past Finals</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">120+</span><span class="hero-stat-label">Exam Patterns</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="search-wrap">
+  <div class="search-inner">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search lectures, concepts, functions…" oninput="handleSearch(this.value)" autocomplete="off">
+  </div>
+  <div class="search-note" id="searchNote"></div>
+</div>
+
+<div class="container">
+<div class="controls-bar">
+  <button class="btn" onclick="collapseAll()">Collapse All</button>
+  <button class="btn btn-primary" onclick="expandAll()">Expand All</button>
+</div>
+
+<!-- ═══ WEEK 1 ═══ -->
+<div class="week-divider"><span class="week-label">Week 1</span><div class="week-line"></div><span class="week-topic">Introduction &amp; Pandas Foundations</span></div>
+
+<!-- LEC 1 -->
+<div class="lec-card" id="lec1">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">01</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Lifecycle</span>
+      <div class="lec-title">Introduction &amp; The Data Science Lifecycle</div>
+      <div class="lec-subtitle">Question formulation · EDA · Prediction · Inference</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge">Background</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">The Five Stages</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Ask a Question</strong> — determines what data you need, which methods are valid, and how to interpret results.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Obtain Data</strong> — scraping, APIs, surveys, databases. Real-world data is always messy, incomplete, or biased.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Explore &amp; Clean (EDA)</strong> — understand distributions, find outliers, handle missing values.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Predict / Infer</strong> — build models for prediction (supervised learning) or draw conclusions about a population (inference).</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Report</strong> — communicate findings clearly. Visualizations and narratives matter as much as the analysis.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">DSC 80 in Context</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>DSC 10 taught BabyPandas — DSC 80 teaches full Pandas and bridges to ML pipelines.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>The lifecycle is <em>iterative</em> — findings in the prediction stage often send you back to clean or collect more data.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Relevance</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="General">Lec 1 rarely appears as a standalone exam question. Understanding the lifecycle helps justify <em>why</em> steps like imputation and feature engineering exist — useful for written explanation sub-parts.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 2 -->
+<div class="lec-card" id="lec2">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">02</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Pandas</span>
+      <div class="lec-title">DataFrame Fundamentals</div>
+      <div class="lec-subtitle">.loc / .iloc · Boolean masking · Sorting · Index alignment</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★ Important</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Indexing Methods</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">.loc[r, c]</span><span class="term-def">Label-based. Uses row/column <em>names</em>. Inclusive of both endpoints in slices.</span></div>
+        <div class="term-row"><span class="term-name">.iloc[i, j]</span><span class="term-def">Position-based. Uses integer positions (0-indexed). End is exclusive in slices.</span></div>
+        <div class="term-row"><span class="term-name">df['col']</span><span class="term-def">Shorthand for selecting a column — returns a Series.</span></div>
+        <div class="term-row"><span class="term-name">df[cond]</span><span class="term-def">Boolean indexing — returns rows where condition is True.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Key Rules</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Chain boolean conditions with <code>&amp;</code>, <code>|</code>, <code>~</code>. <strong>Always use parentheses</strong> around each condition.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Index alignment: assigning a Series to a column aligns by <em>index label</em>, not position. Mismatched labels → NaN.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><code>.idxmax()</code> returns the index label of the max — its type matches the index type.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><code>value_counts(normalize=True)</code> returns proportions instead of counts.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">Core patterns tested on finals</span>
+      <pre>
+# Filter to 2007 FIRST, then find best state
+df.loc[df["Year"]==2007].set_index("State")["Math"].idxmax()
+
+# Pre-sorted data: nth most = position (200 - n) [SP22]
+day_data = streams[streams['date']==day_str]
+day_data.iloc[200 - n]['track_name']
+
+# Index alignment trap:
+z = pd.Series([1,2,3], index=[10,20,30])
+df['z'] = z  # df has index 0,1,2 → all NaN!</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI23"><strong>Classic trap:</strong> Which of 5 options correctly returns the state with highest Math in 2007? Wrong answers use the global max or wrong indexing method. Correct: filter to 2007 first, then idxmax.</div>
+        <div class="exam-q" data-src="SP22"><strong>Pre-sorted iloc:</strong> Given data sorted ascending within each date, retrieve the nth most popular song using .iloc[200 - n] — no sorting allowed.</div>
+        <div class="exam-q" data-src="FA22"><strong>Index alignment:</strong> Assigning a Series with different index labels → all NaN in the resulting column.</div>
+      </div>
+      <div class="pitfall-box" style="margin-top:10px"><span class="pitfall-icon">⚠</span><div><strong>df["Math"].max()</strong> returns the global max across ALL rows. To get 2007's max, filter first: <code>df.loc[df["Year"]==2007, "Math"].max()</code>. This appears in almost every exam.</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 3 -->
+<div class="lec-card" id="lec3">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">03</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Pandas</span>
+      <div class="lec-title">Aggregating Data</div>
+      <div class="lec-subtitle">groupby · agg · filter · transform · pivot_table · apply · idxmax</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">The Four groupby Methods</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">.agg(func)</span><span class="term-def"><strong>One row per group.</strong> Use for summary stats: sum, mean, max, or custom lambda.</span></div>
+        <div class="term-row"><span class="term-name">.filter(f)</span><span class="term-def"><strong>Keep/drop entire groups</strong> based on a boolean function of the subdf. Returns original-shape rows.</span></div>
+        <div class="term-row"><span class="term-name">.transform(f)</span><span class="term-def"><strong>Same row count as input.</strong> Broadcasts group stats back to each row (e.g., subtract group mean).</span></div>
+        <div class="term-row"><span class="term-name">.apply(f)</span><span class="term-def">Most general. Can return any shape. Use when agg/filter/transform don't fit.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Key Rules</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><code>.idxmax()</code> returns the <em>index label</em> of the max. After <code>groupby("Chain")</code>, the index is chain names → type is <strong>str</strong>.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>pivot_table:</strong> when each cell contains exactly one value, the aggfunc (max, mean, first) doesn't matter — all give the same result.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Filter lambda receives the entire subDataFrame for that group, not individual rows.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">All groupby patterns from past exams</span>
+      <pre>
+# agg: chain with most total rooms → returns str [WI24]
+hotels.groupby("Chain")["Number of Rooms"].sum().idxmax()
+
+# agg with custom function: range = max - min [FA22]
+foo = lambda ser: (ser - ser.min()).max()
+pts.groupby('group')[['x','y']].aggregate(foo)
+
+# filter: neighborhoods with ≥5 hotels AND ≥1000 total rooms [WI24]
+f = lambda df: df.shape[0] >= 5 and df["Number of Rooms"].sum() >= 1000
+hotels.groupby("Location").filter(f)["Location"].unique()
+
+# filter: bus lines with ≥1 stop at 'Myers Ln' [FA23]
+f2 = lambda x: x['stop'].str.contains('Myers Ln').sum() > 0
+bus.groupby('line').filter(f2)
+
+# pivot_table: aggfunc doesn't matter when 1 value per cell [SP22]
+pivoted = streams.pivot_table(index="track_name", columns="date",
+              values="streams", aggfunc=np.max)
+
+# apply: days in Top 200 [SP22]
+31 - pivoted.apply(lambda s: s.isna().sum(), axis=1)</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Type of idxmax:</strong> groupby("Chain")["Rooms"].sum().idxmax() → type is <strong>str</strong> because the index (chain names) is strings.</div>
+        <div class="exam-q" data-src="WI24"><strong>Fill blanks (4 parts):</strong> Select group-by column ("Location"), choose filter, write lambda checking both conditions, then call .unique().</div>
+        <div class="exam-q" data-src="FA22"><strong>Custom agg:</strong> foo = lambda ser: (ser - ser.min()).max() computes the range. For group A with x = {1,3,5}: max=5, min=1 → result = 4.</div>
+        <div class="exam-q" data-src="SP22"><strong>Mystery expression:</strong> 31 - pivoted.apply(lambda s: s.isna().sum(), axis=1) → days each song appeared in Top 200.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 4 -->
+<div class="lec-card" id="lec4">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">04</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Pandas</span>
+      <div class="lec-title">Joining &amp; Transforming Data</div>
+      <div class="lec-subtitle">merge · inner/outer/left/right · row-count arithmetic · self-joins</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Merge Types</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">inner</span><span class="term-def">Only rows where the key exists in <strong>both</strong> tables. Result rows = |A ∩ B| on key.</span></div>
+        <div class="term-row"><span class="term-name">left</span><span class="term-def">All rows from left; NaN where no right match. Result rows = |left|.</span></div>
+        <div class="term-row"><span class="term-name">right</span><span class="term-def">All rows from right; NaN where no left match. Result rows = |right|.</span></div>
+        <div class="term-row"><span class="term-name">outer</span><span class="term-def">All rows from both. Result rows = |A| + |B| − |A ∩ B|.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Row Count Formulas</div>
+      <div class="formula-box">
+        <span class="formula-label">Must memorize for exam</span>
+        Inner:  rows = (cond1 &amp; cond2).sum()
+        Outer:  rows = cond1.sum() + cond2.sum()
+                     − (cond1 &amp; cond2).sum()
+
+        One-to-many: if key appears n times in right,
+        each matching left row expands to n result rows.
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">All merge patterns from past exams</span>
+      <pre>
+# Inner vs outer row count [WI24]
+cond1 = hotels["Chain"] == "Marriott"
+cond2 = hotels["Location"] == "Coronado"
+inner = hotels[cond1].merge(hotels[cond2], on="Hotel Name", how="inner")
+# inner.shape[0] == (cond1 & cond2).sum()
+
+# Merge on multiple keys [FA23]
+stop.merge(bus, on=['line', 'stop'], how='inner')
+
+# Self-join: stops 2 apart [FA23]
+m = stop.merge(stop, left_on='next', right_on='stop',
+               suffixes=('_1', '_2'))
+m[['stop_1', 'next_2']].drop_duplicates()</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Inner vs outer formula:</strong> inner merge on "Hotel Name" → combined.shape[0] = (cond1 &amp; cond2).sum(). Outer: cond1 + cond2 − (cond1 &amp; cond2).</div>
+        <div class="exam-q" data-src="SP22"><strong>Fraction after merge:</strong> 15 rows, 5 artists, 2/5 are Pop → inner merge → 6/15 = 2/5 Pop rows.</div>
+        <div class="exam-q" data-src="FA23"><strong>Two-column merge key:</strong> Merge bus and stop on ['line', 'stop'], then filter on next == 'UTC'.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ WEEK 3 ═══ -->
+<div class="week-divider"><span class="week-label">Week 3</span><div class="week-line"></div><span class="week-topic">Cleaning &amp; Hypothesis Testing</span></div>
+
+<!-- LEC 5 -->
+<div class="lec-card" id="lec5">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">05</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Cleaning</span>
+      <div class="lec-title">Exploring &amp; Cleaning Data</div>
+      <div class="lec-subtitle">Canonicalization · String methods · apply · Type coercion</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★ Important</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Canonicalization</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Canonicalization</strong> = converting data to a standard form. Essential before groupby, merge, or modeling.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>"Assistant Manager" and "Assistant to the Manager" should be treated as the same feature.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Remove noise: punctuation, stop words (the, to, for), suffixes ("Officer II" → "Officer").</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">String &amp; apply Methods</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">.str.contains(p)</span><span class="term-def">Boolean Series — True where string contains pattern p.</span></div>
+        <div class="term-row"><span class="term-name">.str.replace(a,b)</span><span class="term-def">Replaces all occurrences of a with b.</span></div>
+        <div class="term-row"><span class="term-name">.str.split(sep)</span><span class="term-def">Splits on sep; returns list. Use .str[0] to grab first element.</span></div>
+        <div class="term-row"><span class="term-name">.apply(func)</span><span class="term-def">Apply any Python function element-wise.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Example</div>
+      <span class="code-label">FA21 — address normalization</span>
+      <pre>
+df['Building Address'].apply(
+  lambda x: x.replace(' ', '_')
+              .replace('Avenue', 'Av')
+              .replace('Street', 'St')
+              .lower())
+
+# Proportion ending in 'St' or 'Street' by borough [FA21]
+df['match'] = df['Building Address'].apply(
+    lambda x: x.endswith('St') or x.endswith('Street'))
+df.groupby('Borough')['match'].mean()</pre>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 6 -->
+<div class="lec-card" id="lec6">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">06</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Statistics</span>
+      <div class="lec-title">Hypothesis &amp; Permutation Testing</div>
+      <div class="lec-subtitle">Null/alt hypothesis · Test statistics · TVD · K-S · p-value interpretation</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Standard vs Permutation Test</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">Standard HT</span><span class="term-def">Compare a sample to a <strong>known population</strong>. Simulate by randomly sampling rows from the full dataset.</span></div>
+        <div class="term-row"><span class="term-name">Permutation</span><span class="term-def">Compare <strong>two samples</strong> to each other. Simulate by shuffling a group label column. No known population required.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Choosing a Test Statistic</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">TVD</span><span class="term-def">Categorical distributions. TVD = 0.5 × Σ|p_A − p_B|. Always 0–1.</span></div>
+        <div class="term-row"><span class="term-name">K-S statistic</span><span class="term-def">Continuous distributions of any shape. Max abs difference between CDFs.</span></div>
+        <div class="term-row"><span class="term-name">|diff in means|</span><span class="term-def">Continuous, two-sided H₁. Loses direction.</span></div>
+        <div class="term-row"><span class="term-name">signed diff</span><span class="term-def">Continuous, one-sided H₁ ("larger/smaller"). Preserves direction.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Example — Identifying Test Type from Code</div>
+      <span class="code-label">WI24 — this is a Standard HT (not permutation!)</span>
+      <pre>
+obs = guests.groupby("is_business")["age"].median().loc["no"]
+p = 0
+for _ in range(10000):
+    s = guests.sample((guests["is_business"]=="no").sum(), replace=False)
+    sm = s["age"].median()
+    p += (obs >= sm) / 10000
+# p accumulates when obs >= sim → small p means obs is UNUSUALLY SMALL
+# → H1: non-business travelers have LOWER median age than population</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Identify test type:</strong> If code samples entire rows → Standard HT. If code shuffles a column → Permutation test.</div>
+        <div class="exam-q" data-src="FA22"><strong>One-sided H₁:</strong> "Sedimentary craters are larger" → use <em>signed</em> difference (sedimentary − mixed), not absolute.</div>
+      </div>
+      <div class="pitfall-box" style="margin-top:10px"><span class="pitfall-icon">⚠</span><div>p-value direction: if the loop accumulates when <code>obs &gt;= sim</code>, then small p-values mean obs is unusually SMALL → H₁ is "obs is lower than expected."</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ WEEK 4 ═══ -->
+<div class="week-divider"><span class="week-label">Week 4</span><div class="week-line"></div><span class="week-topic">Missing Values</span></div>
+
+<!-- LEC 7 -->
+<div class="lec-card" id="lec7">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">07</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Missingness</span>
+      <div class="lec-title">Missingness Mechanisms</div>
+      <div class="lec-subtitle">MCAR · MAR · NMAR · Missing by Design · Permutation tests for missingness</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">The Four Mechanisms</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">MCAR</span><span class="term-def"><strong>Missing Completely At Random.</strong> Unrelated to ANY variable. Safe to drop rows with no bias.</span></div>
+        <div class="term-row"><span class="term-name">MAR</span><span class="term-def"><strong>Missing At Random.</strong> Depends on another <em>observed</em> column, NOT on the missing value itself. Can impute using observed data.</span></div>
+        <div class="term-row"><span class="term-name">NMAR</span><span class="term-def"><strong>Not Missing At Random.</strong> Depends on the missing value itself (e.g., high earners skip income question). Needs domain knowledge.</span></div>
+        <div class="term-row"><span class="term-name">MBD</span><span class="term-def"><strong>Missing By Design.</strong> Perfectly predictable from another observed column. Deterministic, not probabilistic.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Decision Framework</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Can you <strong>perfectly predict</strong> missingness from another column? → <strong>MBD</strong>.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Does missingness logically depend on the <strong>value that would be there</strong>? → <strong>NMAR</strong>.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Permutation test shows missingness depends on an <strong>observed column</strong>? → <strong>MAR</strong>.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>No dependence found on any column tested? → <strong>possibly MCAR</strong> (can't confirm without testing all columns).</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Critical Logic Rules (Always on Exams)</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI23"><strong>Significant test ≠ rules out NMAR:</strong> Finding MAR doesn't rule out NMAR. The column can be BOTH simultaneously.</div>
+        <div class="exam-q" data-src="WI23"><strong>Non-significant test ≠ MCAR:</strong> Failing to reject for one column X doesn't prove MCAR — missingness might depend on another untested column Y.</div>
+        <div class="exam-q" data-src="WI24"><strong>'company' is MBD:</strong> Missing WHEN is_business='no' — perfectly deterministic. Not probabilistic → MBD, not MAR.</div>
+        <div class="exam-q" data-src="WI24"><strong>'loyalty' is MAR:</strong> Business travelers more likely to have loyalty numbers — depends on 'is_business' (observed), not on the loyalty number itself.</div>
+        <div class="exam-q" data-src="FA22"><strong>'state' in craters is MBD:</strong> Perfectly predictable from 'country' — craters outside USA never have a state.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 8 -->
+<div class="lec-card" id="lec8">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">08</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Missingness</span>
+      <div class="lec-title">Imputation</div>
+      <div class="lec-subtitle">Mean · Conditional mean · Probabilistic · Effects on mean and variance</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Imputation Methods &amp; Effects</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">Mean imputation</span><span class="term-def">Fill all NaN with the column mean. Preserves mean. <strong>Reduces variance</strong> — creates spike at mean.</span></div>
+        <div class="term-row"><span class="term-name">Conditional mean</span><span class="term-def">Fill with group-specific mean (e.g., mean salary by job title). Better for MAR data.</span></div>
+        <div class="term-row"><span class="term-name">Probabilistic</span><span class="term-def">Draw a <strong>different</strong> random value per missing entry from the observed distribution. Preserves both mean AND variance.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Max Possible Mean Formula</div>
+      <div class="formula-box">
+        <span class="formula-label">WI24 exam formula</span>
+        isna().mean() = m, non-null mean = μ, max = M
+
+        After imputing all missing with M (worst case):
+        new_mean = (1 − m) × μ + m × M
+
+        Example: m=0.2, μ=4.0, M=7.0
+        → max mean = 0.8×4.0 + 0.2×7.0 = 4.6
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Example</div>
+      <span class="code-label">The WI24 impute function — NOT true probabilistic</span>
+      <pre>
+# This picks ONE random value and fills ALL NaN with it
+def impute(s):
+    return s.fillna(np.random.choice(s[s.notna()]))
+# → Creates a spike (not probabilistic!)
+
+# True probabilistic — draws a DIFFERENT value per missing entry
+def prob_impute(s):
+    n_missing = s.isna().sum()
+    fills = np.random.choice(s[s.notna()], size=n_missing)
+    result = s.copy()
+    result[result.isna()] = fills
+    return result
+# → Preserves both mean and variance</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q14a:</strong> Is impute(s) probabilistic? <strong>No</strong> — np.random.choice picks one value, fillna applies it to ALL NaN. True probabilistic draws a separate value for each.</div>
+        <div class="exam-q" data-src="WI24"><strong>Q14b:</strong> Max possible imputed mean = 0.8×4.0 + 0.2×7.0 = 4.6 (fill all NaN with max value).</div>
+        <div class="exam-q" data-src="WI24"><strong>Q14c:</strong> Which std comparison always holds after impute()? <strong>None of the above</strong> — the randomly chosen fill value could increase or decrease std unpredictably.</div>
+        <div class="exam-q" data-src="FA22"><strong>Probabilistic effect:</strong> Sampling independently from observed distribution → mean ≈ unchanged, variance ≈ unchanged. Unlike mean imputation which always reduces variance.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ WEEKS 5–6 ═══ -->
+<div class="week-divider"><span class="week-label">Weeks 5–6</span><div class="week-line"></div><span class="week-topic">HTTP, HTML &amp; Regular Expressions</span></div>
+
+<!-- LEC 9 -->
+<div class="lec-card" id="lec9">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">09</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Web</span>
+      <div class="lec-title">HTTP &amp; HTML</div>
+      <div class="lec-subtitle">Request/response · Status codes · HTML structure · DOM tree · BeautifulSoup</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">HTTP Protocol</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>HTTP</strong> (HyperText Transfer Protocol) — developed by Tim Berners-Lee in 1989. A request-response protocol allowing computers to fetch data over a network.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>HTTPS</strong> — the "S" stands for "secure" (encrypted via TLS).</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>GET</strong> — requests data from server. <strong>POST</strong> — sends data to server.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>URL query string: <code>?search_query=apple+vision+pro</code> — parameters passed after the <code>?</code>.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">HTTP Status Codes</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">200 OK</span><span class="term-def">Request succeeded.</span></div>
+        <div class="term-row"><span class="term-name">400 Bad Request</span><span class="term-def">Malformed request the server can't understand.</span></div>
+        <div class="term-row"><span class="term-name">404 Not Found</span><span class="term-def">The requested URL doesn't exist on the server.</span></div>
+        <div class="term-row"><span class="term-name">500 Server Error</span><span class="term-def">Something went wrong on the server side.</span></div>
+        <div class="term-row"><span class="term-name">1xx/2xx/3xx</span><span class="term-def">Info / Success / Redirect. First digit describes category.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">HTML &amp; DOM</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>HTML defines the content and layout of a webpage — it's what you get when you scrape.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>HTML is a <strong>tree</strong>: each element can contain child elements. <strong>Children</strong> = direct descendants only (not grandchildren). Count carefully on exams.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Common tags: <code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a href="..."&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;ul&gt;/&lt;li&gt;</code>, <code>&lt;img src="..."&gt;</code>.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">BeautifulSoup API</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">find(tag)</span><span class="term-def">Returns the <strong>first</strong> matching element. NOT subscriptable like a list.</span></div>
+        <div class="term-row"><span class="term-name">find_all(tag)</span><span class="term-def">Returns a <strong>list</strong> of ALL matching elements.</span></div>
+        <div class="term-row"><span class="term-name">attrs={'k':'v'}</span><span class="term-def">Filter by attribute. E.g., find("div", attrs={"class":"chain"}).</span></div>
+        <div class="term-row"><span class="term-name">.text</span><span class="term-def">All text content inside an element (including all children's text).</span></div>
+        <div class="term-row"><span class="term-name">.get('attr')</span><span class="term-def">Get a specific HTML attribute. E.g., .get("href") → URL.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">Making HTTP requests + BeautifulSoup patterns</span>
+      <pre>
+import requests, bs4
+
+# GET request
+res = requests.get('https://ucsd.edu')
+print(res.status_code)  # → 200
+html = res.text          # raw HTML string
+
+# POST request
+post_res = requests.post('https://httpbin.org/post',
+                         data={'name': 'King Triton'})
+
+# Parse HTML
+soup = bs4.BeautifulSoup(html, 'html.parser')
+
+# Count all div elements [WI24]
+len(soup.find_all("div"))   # → 4
+
+# Get color from style attribute [WI24]
+chain_color = lambda chain: (
+    soup.find("div", attrs={"name": chain})
+        .find("h3")
+        .get("style")       # → "color: blue"
+        .split()[-1]        # → "blue"
+)
+
+# Get h1 text [FA21]
+doc.find('h1').text
+
+# Scrape all list items [FA21]
+[x.text for x in doc.find_all('li')]
+
+# "In Stock" text [SP23] — use .text on the &lt;p&gt; tag
+soup.find('p', attrs={'class':'instock availability'}).text.strip()</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Count divs carefully:</strong> 1 outer + 1 Hilton + 1 Marriott + 1 blank = 4. Students often miscount by including non-div tags.</div>
+        <div class="exam-q" data-src="WI24"><strong>Get color from style:</strong> find("div", attrs={"name": chain}).find("h3").get("style").split()[-1] → "blue". The .get() is on the h3 tag.</div>
+        <div class="exam-q" data-src="FA21"><strong>Link URL:</strong> find('a') is not subscriptable — [1] fails. find_all('a')[1] works. 'href' is an attribute, not a tag.</div>
+        <div class="exam-q" data-src="SP23"><strong>"In Stock" extraction:</strong> Use .text on the &lt;p&gt; tag. Wrong: .get('icon-ok') (no such attribute), .find('i').text (no text content).</div>
+      </div>
+      <div class="pitfall-box" style="margin-top:10px"><span class="pitfall-icon">⚠</span><div>find() returns a single element, NOT a list. Calling [1] on it raises a TypeError. Use find_all()[1] to get the second match.</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 10 -->
+<div class="lec-card" id="lec10">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">10</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Web</span>
+      <div class="lec-title">Web Scraping</div>
+      <div class="lec-subtitle">Scraping pipeline · Rate limiting · robots.txt · Error handling</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★ Important</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Scraping Best Practices</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Rate limiting</strong>: use <code>time.sleep(1)</code> between requests. Servers throttle or block IPs that request too quickly.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>robots.txt</strong>: check <code>site.com/robots.txt</code> to see which pages are allowed to be scraped.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Check <code>res.status_code</code> before calling <code>res.text</code> — a 404 or 500 means the page failed.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>If scraping code hangs silently → most likely cause is <strong>server timeout / rate limiting</strong>.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Exam Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="FA21"><strong>Hanging scraper:</strong> Most likely cause is rate limiting / server timeout — not a GIF, not Unicode characters (would raise exception).</div>
+        <div class="exam-q" data-src="SP23"><strong>Bookstore scraping:</strong> soup.find('p', attrs={'class':'instock availability'}).text.strip() — text is inside the &lt;p&gt;, not a sub-tag.</div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Full Scraping Pipeline</div>
+      <span class="code-label">Complete scraping workflow with error handling</span>
+      <pre>
+import requests, bs4, time
+
+urls = ['https://books.toscrape.com/catalogue/page-1.html',
+        'https://books.toscrape.com/catalogue/page-2.html']
+results = []
+
+for url in urls:
+    res = requests.get(url)
+    if res.status_code != 200:
+        print(f'Error {res.status_code} for {url}')
+        continue
+    soup = bs4.BeautifulSoup(res.text, 'html.parser')
+    avail = soup.find('p', attrs={'class':'instock availability'})
+    results.append(avail.text.strip() if avail else None)
+    time.sleep(1)  # ← polite delay</pre>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 11 -->
+<div class="lec-card" id="lec11">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">11</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Text</span>
+      <div class="lec-title">Regular Expressions</div>
+      <div class="lec-subtitle">Quantifiers · Meta characters · Anchors · Capturing groups · re.findall</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Quantifiers</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">*</span><span class="term-def">Zero or more. <code>fo*d</code> matches "fd", "fod", "food"…</span></div>
+        <div class="term-row"><span class="term-name">+</span><span class="term-def">One or more. <code>fo+d</code> matches "fod", "food"… but NOT "fd".</span></div>
+        <div class="term-row"><span class="term-name">?</span><span class="term-def">Zero or one (optional). Also makes quantifiers non-greedy: <code>+?</code>, <code>*?</code>.</span></div>
+        <div class="term-row"><span class="term-name">{n}</span><span class="term-def">Exactly n repetitions.</span></div>
+        <div class="term-row"><span class="term-name">{n,m}</span><span class="term-def">Between n and m repetitions (inclusive).</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Meta Characters</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">\d</span><span class="term-def">Any digit [0–9].</span></div>
+        <div class="term-row"><span class="term-name">\w</span><span class="term-def">Word character [a–zA–Z0–9_].</span></div>
+        <div class="term-row"><span class="term-name">\s</span><span class="term-def">Whitespace (space, tab, newline).</span></div>
+        <div class="term-row"><span class="term-name">.</span><span class="term-def">Any character except newline. Use <code>\.</code> for a literal dot.</span></div>
+        <div class="term-row"><span class="term-name">\b</span><span class="term-def">Word boundary — transition between \w and \W.</span></div>
+        <div class="term-row"><span class="term-name">^, $</span><span class="term-def">^ = start of string. $ = end of string.</span></div>
+        <div class="term-row"><span class="term-name">\</span><span class="term-def">Escape: treat next char literally. <code>\(</code> matches a literal parenthesis.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Classic Patterns (from your notes)</div>
+      <span class="code-label">All exam-style constructions</span>
+      <pre>
+# Q1: Mobile number — starts with 8 or 9, 10 digits total
+r'[89][0-9]{9}'
+
+# Q2: Uppercase start, lowercase body, exactly one digit in middle
+r'[A-Z][a-z]*[0-9][a-z]*'
+
+# Q3: Email address
+r'[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-z]{2,3}'
+
+# Q4: Phone (XXX) XXX-XXXX — escape the parens!
+r'\(\d{3}\) \d{3}-\d{4}'
+
+# Alternation for repeated letters
+r'so([rr]+|[gg]+)y'   # "sorry", "soggy", etc.
+
+# Words with a double vowel
+r'[a-z]*(aa|ee|ii|oo|uu)[a-z]*'
+
+# Contains both a letter and a digit (any order)
+r'.*[a-z].*[0-9].*|.*[0-9].*[a-z].*'
+
+# Exactly 5–10 chars, all vowels (anchored)
+r'^[aeiouyAEIOUY. ]{5,10}$'</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Capturing Groups — Critical for findall</div>
+      <span class="code-label">How capturing groups change findall output</span>
+      <pre>
+# Without group → returns the FULL match
+re.findall(r'[A-Za-z]+: Available', avail)
+# → ['Standard: Available', 'Suite: Available']
+
+# WITH group → returns ONLY the group content
+re.findall(r'([A-Za-z]+): Available', avail)
+# → ['Standard', 'Suite']
+
+# $ anchors to END of string [WI24]
+re.findall(r'\$\d+\.\d{2}$', prices)
+# → ['$350.25'] only — only the last price matches
+
+# Optional group for time parsing [FA23]
+re.match(r'(\d+)(:(\d+))?(am|pm)', '1:15pm').groups()
+# → ('1', ':15', '15', 'pm')</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="SP23"><strong>Q19 (cat patterns):</strong> Words BEFORE "cat" → ([a-z]*)\scat\b. Only "concatenate" → [a-z]+cat[a-z]+. All words containing "cat" → \b[a-z]*cat[a-z]*\b.</div>
+        <div class="exam-q" data-src="WI24"><strong>Q20 ($ anchor):</strong> \$\d+\.\d{2}$ matches ONLY the last price. \$?(\d+\.\d{2}) returns all prices without the $ sign (capturing group excludes it).</div>
+        <div class="exam-q" data-src="FA23"><strong>Q21 (time parsing):</strong> (\d+):(\d+)([apm]{2}) fails on '12pm' (requires colon). (\d+)(:(\d+))?(am|pm) works — colon+minutes group is optional.</div>
+        <div class="exam-q" data-src="SP24"><strong>Q22 (ounce):</strong> (\d+?.\d+) oz fails on "3 oz" (no decimal) and "2!6 oz" (unescaped . matches !, capturing "2!6" not "6").</div>
+      </div>
+      <div class="pitfall-box" style="margin-top:10px"><span class="pitfall-icon">⚠</span><div>Unescaped <code>.</code> matches ANY character. In <code>(\d+?.\d+)</code>, the middle <code>.</code> matches "!" in "2!6 oz" — giving "2!6" instead of "6". Use <code>\.</code> for a literal dot.</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ WEEKS 7–8 ═══ -->
+<div class="week-divider"><span class="week-label">Weeks 7–8</span><div class="week-line"></div><span class="week-topic">Text Features &amp; Linear Regression</span></div>
+
+<!-- LEC 12 -->
+<div class="lec-card" id="lec12">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">12</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">NLP</span>
+      <div class="lec-title">Text Features</div>
+      <div class="lec-subtitle">Canonicalization · Bag of Words · TF-IDF · Cosine similarity · Bigrams</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Stage 1: Canonicalization</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Before analysis, text must be made <strong>consistent</strong>. "Assistant Manager" and "Assistant to the Manager" should be treated as the same feature.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Strip noise</strong>: remove punctuation, stop words ("to", "the", "for"), and suffixes ("Officer II" → "Officer").</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Standardize</strong>: lowercase (case folding). Without this, "Data" and "data" become two separate vocab words.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Stage 2: Bag of Words</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Each document = one row; each unique word = one column. Produces a <strong>Document-Term Matrix</strong>.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Limitation:</strong> BoW is "blind" to word order. "I love data" and "I hate data" look nearly identical — only "love" vs "hate" differs.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Stage 3: Cosine Similarity</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Problem with dot product:</strong> long documents have larger raw counts → biased toward longer docs.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Solution:</strong> divide by both vector magnitudes. Measures the <em>angle</em> between vectors — range 0 to 1 for non-negative vectors.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Stage 4: TF-IDF</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>TF</strong>: words frequent in THIS document are likely important to this topic.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>IDF</strong>: words appearing in EVERY document (like "the") are useless — their IDF ≈ 0.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Goal:</strong> find words frequent in one doc but rare in others — the "keywords" that best summarize the text.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Formulas</div>
+      <div class="formula-box">
+        <span class="formula-label">Memorize all three</span>
+        TF(t, d)    = count(t in d) / total words in d
+
+        IDF(t)      = log₂(N / df(t))
+                      N  = total documents in corpus
+                      df = number of documents containing t
+
+        TF-IDF(t,d) = TF(t,d) × IDF(t)
+
+        Cosine(a,b) = (a·b) / (‖a‖ × ‖b‖)
+                      ‖a‖ = √(a₁² + a₂² + … + aₙ²)
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">WI24 full worked examples</span>
+      <pre>
+# TF: "beach" appears 3 times in 10-word review → TF = 3/10
+
+# Reverse-engineer IDF from TF-IDF [WI24]
+# TF-IDF=9/10, TF=3/10 → IDF = (9/10)/(3/10) = 3
+# IDF = log₂(96/df) = 3 → df = 96/8 = 12 reviews
+
+# Cosine similarity: r1=[2,3], r2=[4,4], r3=[6,4]
+import numpy as np
+r1, r2, r3 = np.array([2,3]), np.array([4,4]), np.array([6,4])
+cos = lambda a,b: np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b))
+# cos(r1,r2) = 20/(√13×√32) = 5/√26 ≈ 0.981
+# cos(r1,r3) = 24/(√13×√52) = 12/13 ≈ 0.923
+# cos(r2,r3) = 5/√26 ≈ 0.981 (same as r1,r2!)
+
+# Bigram on "ABABRACABABRA" [WI24]
+# P(ABRA) = P(A)×P(B|A)×P(R|B)×P(A|R) = 6/13×4/5×1/2×1 = 12/65</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Reverse-engineer IDF (Q23):</strong> Given TF=3/10 and TF-IDF=9/10, find IDF=3. Then solve log₂(96/df)=3 → df=12.</div>
+        <div class="exam-q" data-src="WI24"><strong>Cosine pairs (Q24):</strong> cos(r1,r2) = cos(r2,r3) = 5/√26 ≈ 0.981. cos(r1,r3) = 12/13 ≈ 0.923. Most similar pairs: r1&amp;r2 AND r2&amp;r3 (tie).</div>
+        <div class="exam-q" data-src="WI24"><strong>Bigram model (Q25):</strong> Calculate each conditional probability step-by-step from the string. Count bigrams carefully — the last token has no successor.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 13 -->
+<div class="lec-card" id="lec13">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">13</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Modeling</span>
+      <div class="lec-title">Linear Regression</div>
+      <div class="lec-subtitle">Features · Prediction · Squared loss · RMSE · R² · Residuals · sklearn</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Goals of Modeling</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Inference:</strong> draw conclusions about populations (is there a relationship between child height and mother height?).</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><strong>Prediction:</strong> make accurate predictions on unseen data. DSC 80 focuses primarily on prediction (supervised learning).</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>A <strong>feature</strong> is a measurable property of the phenomenon — "explanatory variable" or "attribute". In DataFrames, features are columns, rows are individuals.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Goodness of Fit Metrics</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">Squared Loss</span><span class="term-def">L(y, ŷ) = (y − ŷ)². Penalizes large errors more. Always ≥ 0.</span></div>
+        <div class="term-row"><span class="term-name">MSE</span><span class="term-def">Mean of all squared losses over training set.</span></div>
+        <div class="term-row"><span class="term-name">RMSE</span><span class="term-def">√MSE — same units as target. Lower = better fit on training data.</span></div>
+        <div class="term-row"><span class="term-name">R²</span><span class="term-def">Proportion of variance in y explained by model. Range 0–1. 1 = perfect. model.score(X, y) in sklearn.</span></div>
+        <div class="term-row"><span class="term-name">Residual plot</span><span class="term-def">Plot (ŷ, y − ŷ). Random noise around y=0 → linear model is appropriate.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">sklearn Workflow (4 Steps)</div>
+      <span class="code-label">The standard pattern — must know cold</span>
+      <pre>
+from sklearn.linear_model import LinearRegression
+
+# Step 1: Instantiate
+model = LinearRegression()
+
+# Step 2: Fit (learns optimal weights w* by minimizing MSE)
+model.fit(X_train, y_train)
+
+# Step 3: Predict
+y_pred = model.predict(X_test)
+
+# Step 4: Score (R²)
+model.score(X_test, y_test)
+
+# Access learned weights
+model.coef_        # w₁, w₂, ... (slopes)
+model.intercept_   # w₀ (intercept)
+
+# WI24: H1 prediction for Marriott (price=250)
+# w* = [-0.5, 200, 300, 50], is_Marriott=1
+pred = -0.5*250 + 200*1 + 300*0 + 50*0  # = 75
+loss = (pred - 45)**2                     # = 900</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q26:</strong> Plug Marriott (price=250) into H1 → prediction = 75. Squared loss = (75−45)² = 900. Non-zero loss means training point wasn't seen? <strong>False</strong> — least-squares line doesn't pass through all training points.</div>
+        <div class="exam-q" data-src="General"><strong>Adding features always lowers training RMSE</strong> — but doesn't always mean better. It may overfit and generalize poorly.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 14 -->
+<div class="lec-card" id="lec14">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">14</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Modeling</span>
+      <div class="lec-title">Feature Engineering</div>
+      <div class="lec-subtitle">OHE · Ordinal encoding · Linearization · StandardScaler · Data leakage</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Types of Encoding</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">One-Hot (OHE)</span><span class="term-def">For <strong>nominal</strong> (unordered) categorical data. Creates k binary columns. E.g., "Smoker" → [is_smoker].</span></div>
+        <div class="term-row"><span class="term-name">Ordinal Encoding</span><span class="term-def">For <strong>ordered</strong> data. Maps categories to integers preserving rank. E.g., star ratings 1–5.</span></div>
+        <div class="term-row"><span class="term-name">Linearization</span><span class="term-def">When relationship is curved, apply log(x) or sqrt(x). Use Tukey-Mosteller Bulge Diagram.</span></div>
+        <div class="term-row"><span class="term-name">Drop features</span><span class="term-def">Remove uninformative columns (User IDs, row numbers). They lower training error but harm generalization.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">.fit() vs .transform()</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">.fit(X_train)</span><span class="term-def">Learning phase. Computes and stores statistics (mean, std for StandardScaler). Does NOT change data.</span></div>
+        <div class="term-row"><span class="term-name">.transform(X)</span><span class="term-def">Action phase. Applies learned statistics to transform data. Can be called on train OR test set.</span></div>
+        <div class="term-row"><span class="term-name">.fit_transform()</span><span class="term-def">Shortcut: fit then transform in one step. Only use on training data.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Data Leakage — The Golden Rule</div>
+      <div class="note-box"><strong>The Golden Rule:</strong> .fit() only on Training Data. .transform() both Training and Test Data using that same fit.<br><br>If you .fit() on the entire dataset (train + test), training "leaks" information about the test set's mean and range — giving an artificially optimistic test error estimate.</div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Examples</div>
+      <span class="code-label">Correct vs incorrect scaler usage</span>
+      <pre>
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+# CORRECT — fit only on training data
+scaler = StandardScaler()
+scaler.fit(X_train)                      # learns μ, σ from training
+X_train_scaled = scaler.transform(X_train)
+X_test_scaled  = scaler.transform(X_test) # uses SAME μ, σ
+# Shortcut:
+X_train_scaled = scaler.fit_transform(X_train)
+
+# WRONG — causes data leakage!
+scaler.fit(pd.concat([X_train, X_test]))  # test info leaks in!
+
+# OHE: k=5 categories → k-1=4 columns WITH intercept (avoid dummy trap)
+ohe = OneHotEncoder(drop='first')
+# Without drop: .mean(axis=0) = proportion per category [FA21]</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q27 — OHE equivalence:</strong> H1 (full OHE, no intercept) and H2 (k−1 OHE, with intercept) have identical RMSE. Given β0=50: β2 = 200−50 = 150, β3 = 300−50 = 250.</div>
+        <div class="exam-q" data-src="FA21"><strong>OHE mean interpretation:</strong> OneHotEncoder().fit_transform(df[['Borough']]).mean(axis=0) → array of proportions of buildings per borough.</div>
+      </div>
+      <div class="pitfall-box" style="margin-top:10px"><span class="pitfall-icon">⚠</span><div><strong>Dummy variable trap:</strong> With k categories and an intercept, including all k OHE columns creates perfect multicollinearity. Always drop one column (drop='first') when using an intercept.</div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ═══ WEEKS 9–10 ═══ -->
+<div class="week-divider"><span class="week-label">Weeks 9–10</span><div class="week-line"></div><span class="week-topic">Pipelines, Model Selection &amp; Evaluation</span></div>
+
+<!-- LEC 15 -->
+<div class="lec-card" id="lec15">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">15</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Modeling</span>
+      <div class="lec-title">Pipelines &amp; Generalization</div>
+      <div class="lec-subtitle">sklearn Pipeline · ColumnTransformer · Train/test split · Overfitting</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★ Important</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Why Pipelines?</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Chains preprocessing + model into one object. Key benefit: prevents data leakage automatically by fitting transformers only on training data.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><code>pipeline.fit(X_train, y_train)</code> calls fit_transform on each transformer and fit on the final estimator — all using only training data.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div><code>pipeline.predict(X_test)</code> calls transform (not fit_transform) using training statistics.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">ColumnTransformer</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Apply different transformations to different columns: StandardScaler to numeric, OHE to categorical.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Outputs a combined feature matrix from all transformations.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Example</div>
+      <span class="code-label">Full pipeline with ColumnTransformer</span>
+      <pre>
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+
+preproc = ColumnTransformer([
+    ('scale', StandardScaler(), ['price', 'rooms']),
+    ('ohe',   OneHotEncoder(drop='first'), ['chain'])
+])
+pipe = Pipeline([
+    ('preproc', preproc),
+    ('model',   LinearRegression())
+])
+pipe.fit(X_train, y_train)    # fits scaler AND OHE only on X_train
+pipe.predict(X_test)          # transforms X_test using training stats</pre>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 16 -->
+<div class="lec-card" id="lec16">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">16</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Model Selection</span>
+      <div class="lec-title">Hyperparameters &amp; Cross-Validation</div>
+      <div class="lec-subtitle">K-fold CV · GridSearchCV · Bias-variance tradeoff · Validation curves</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">K-Fold Cross-Validation</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Split training data into k folds. In each of k iterations: train on k−1 folds, evaluate on the 1 held-out fold.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Each data point is used for validation exactly once. Average score across k folds = CV score.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Test data is <strong>never used during CV</strong>. It stays locked away until final evaluation.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">Bias-Variance Tradeoff</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">Underfitting</span><span class="term-def">Model too simple. High training AND validation error. High bias, low variance. → Increase complexity.</span></div>
+        <div class="term-row"><span class="term-name">Overfitting</span><span class="term-def">Model too complex. Low training error, high validation error. Low bias, high variance. → Reduce complexity.</span></div>
+        <div class="term-row"><span class="term-name">Sweet spot</span><span class="term-def">Minimum validation error. Choose the hyperparameter value at this point.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Arithmetic Formulas</div>
+      <div class="formula-box">
+        <span class="formula-label">Must memorize for WI24 / SP23 type questions</span>
+        Total model fits   = (# hyperparameter combos) × k
+
+        Training size/fit  = N × (k−1) / k
+
+        sum(training sizes) = combos × N × (k−1)
+
+        mean_test_score.shape[0] = # combos
+        (one score per combo, averaged over k folds)
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Python Example</div>
+      <span class="code-label">GridSearchCV — SP23 / WI24 exam</span>
+      <pre>
+from sklearn.model_selection import GridSearchCV
+
+# 10 × 5 × 2 = 100 combos, cv=8 → 800 total fits
+searcher = GridSearchCV(
+    DecisionTreeClassifier(),
+    {'max_depth': [2,3,4,5,7,10,13,15,18,None],
+     'min_samples_split': [2,5,10,20,50],
+     'criterion': ['gini', 'entropy']},
+    cv=8)
+searcher.fit(X_train, y_train)
+# cv_results_['mean_test_score'].shape[0] = 100</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q29:</strong> 5 hyperparameter values, k-fold, N=1200. Total fits = 5k. sum(sizes) = 6000(k−1).</div>
+        <div class="exam-q" data-src="SP23"><strong>GridSearchCV:</strong> 10×5×2=100 combos, cv=8 → 800 total fits. mean_test_score has shape 100 (not 800 — it averages over folds).</div>
+        <div class="exam-q" data-src="WI24"><strong>Q30 Validation curve:</strong> Training error increases with context_length → complexity decreases. Higher values → underfitting → high bias.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 17 -->
+<div class="lec-card" id="lec17">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">17</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Model Selection</span>
+      <div class="lec-title">Decision Trees &amp; Random Forests</div>
+      <div class="lec-subtitle">Entropy · Information gain · Tree splits · Bagging · Feature importance</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Entropy Formula</div>
+      <div class="formula-box">
+        <span class="formula-label">Binary classification entropy</span>
+        H(node) = −∑_C  p_C × log₂(p_C)
+
+        Pure node (all one class):  H = 0  (minimum)
+        50/50 split:                H = 1  (maximum)
+
+        Key symmetry: nodes with complementary proportions
+        have IDENTICAL entropy (e.g., 1/3 pos = same as 2/3 pos).
+
+        Information Gain = H(parent) − weighted avg H(children)
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">Random Forests</div>
+      <ul class="concept-list">
+        <li class="concept-item"><span class="concept-bullet"></span><div>Train many trees on <strong>random subsets</strong> of data (bagging) and random subsets of features at each split.</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Final prediction = majority vote (classification) or average (regression).</div></li>
+        <li class="concept-item"><span class="concept-bullet"></span><div>Reduces overfitting of single trees by averaging out their noise. Typically outperforms single trees.</div></li>
+      </ul>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q31a — Same entropy:</strong> Original node = 4/12 = 1/3 positive. Nodes with 1/3 OR 2/3 positive have same entropy (symmetry). Split1-Yes (2/6=1/3) ✓, Split1-No (2/6=1/3) ✓, Split2-No (2/3) ✓. Split2-Yes (2/9) ✗.</div>
+        <div class="exam-q" data-src="WI24"><strong>Q31b — Lowest entropy:</strong> Split3-Yes = {○} = 1 point, all negative = 100% one class = pure node → H = 0. Always the minimum possible entropy.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 18 -->
+<div class="lec-card" id="lec18">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">18</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Evaluation</span>
+      <div class="lec-title">Classifier Evaluation &amp; Fairness</div>
+      <div class="lec-subtitle">Confusion matrix · Precision · Recall · F1 · Accuracy · PR curves</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge high">★★★ Critical</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div>
+      <div class="sec-head">Confusion Matrix Metrics</div>
+      <div class="formula-box">
+        <span class="formula-label">Memorize all four</span>
+        Precision  = TP / (TP + FP)
+                   = of predicted positives, how many truly are?
+
+        Recall     = TP / (TP + FN)
+                   = of actual positives, how many did we catch?
+
+        Accuracy   = (TP + TN) / (TP + TN + FP + FN)
+
+        F1 Score   = 2 × Precision × Recall / (P + R)
+      </div>
+    </div>
+    <div>
+      <div class="sec-head">When to Use Each Metric</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">Precision</span><span class="term-def">Use when <strong>False Positives are costly</strong>. Criminal justice (punishing innocent), spam (deleting important email).</span></div>
+        <div class="term-row"><span class="term-name">Recall</span><span class="term-def">Use when <strong>False Negatives are costly</strong>. Medical diagnosis (missing disease), fraud detection.</span></div>
+        <div class="term-row"><span class="term-name">Accuracy</span><span class="term-def">Only reliable for <strong>balanced classes</strong>. Imbalanced data → accuracy is misleading.</span></div>
+        <div class="term-row"><span class="term-name">F1 Score</span><span class="term-def">Harmonic mean of P and R. Good for <strong>imbalanced data</strong> where you care about both FP and FN.</span></div>
+      </div>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Algebraic Problem Example</div>
+      <span class="code-label">WI24 — confusion matrix algebra step by step</span>
+      <pre>
+# TP=8, FP=5, FN=B, TN=A  (B and A unknown)
+# Step 1: Precision = 8/(8+5) = 8/13
+
+# Step 2: For recall = precision → B = ?
+# Recall = 8/(8+B) = 8/13 → 8+B = 13 → B = 5
+
+# Step 3: For recall = accuracy → A×B = ?
+# Recall = 8/(B+8)    Accuracy = (A+8)/(A+B+13)
+# Set equal: 8(A+B+13) = (A+8)(B+8)
+#            8A+8B+104 = AB+8A+8B+64
+#            104 = AB + 64  →  AB = 40
+
+# SP23: Given recall=0.75, precision=0.6, FN=5
+# Recall: 0.75 = X/(X+5) → X=15 (TP)
+# Precision: 0.6 = 15/(15+Y) → Y=10 (FP)</pre>
+    </div>
+    <div class="full-col">
+      <div class="sec-head">Exam Question Patterns</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="WI24"><strong>Q32 (3 parts):</strong> (a) Precision=8/13. (b) Set recall=precision → B=5. (c) Set recall=accuracy → after algebra, A×B=40.</div>
+        <div class="exam-q" data-src="SP23"><strong>Q33a — PR curve:</strong> Highest threshold → high precision, low recall (only predicts spam when very confident).</div>
+        <div class="exam-q" data-src="SP23"><strong>Q33b — Solve TP/FP:</strong> recall=0.75, precision=0.6 → TP=15, FP=10.</div>
+        <div class="exam-q" data-src="SP23"><strong>Q33c-f — Application:</strong> Imbalanced → accuracy bad. Medical → recall. Criminal justice → precision. Legitimate email in spam = false positive.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- LEC 19 -->
+<div class="lec-card" id="lec19">
+  <button class="lec-header" onclick="toggleLec(this)">
+    <div class="lec-num-block"><span class="lec-num-label">Lec</span><span class="lec-num-val">19</span></div>
+    <div class="lec-title-area">
+      <span class="lec-topic-tag">Review</span>
+      <div class="lec-title">Review &amp; Course Conclusion</div>
+      <div class="lec-subtitle">Priority summary · Cross-topic connections · Exam strategy</div>
+    </div>
+    <div class="lec-meta"><span class="weight-badge">Review only</span></div>
+    <div class="lec-chevron">▼</div>
+  </button>
+  <div class="lec-body"><div class="lec-body-inner">
+    <div class="full-col">
+      <div class="sec-head">Exam Priority by Lecture</div>
+      <div class="term-grid">
+        <div class="term-row"><span class="term-name">★★★ Critical</span><span class="term-def">Lec 3 (groupby), Lec 4 (merge), Lec 7 (missingness), Lec 8 (imputation), Lec 11 (regex), Lec 12 (TF-IDF), Lec 16 (CV), Lec 17 (trees), Lec 18 (eval).</span></div>
+        <div class="term-row"><span class="term-name">★★ Important</span><span class="term-def">Lec 2 (indexing), Lec 5 (cleaning), Lec 6 (testing), Lec 9 (HTML), Lec 13 (regression), Lec 14 (feature eng.), Lec 15 (pipelines).</span></div>
+        <div class="term-row"><span class="term-name">★ Background</span><span class="term-def">Lec 1 (lifecycle), Lec 10 (scraping), Lec 19 (review).</span></div>
+      </div>
+    </div>
+    <div class="full-col" style="margin-top:16px">
+      <div class="sec-head">Cross-Topic Connections Examiners Love</div>
+      <div class="exam-qs">
+        <div class="exam-q" data-src="Pattern">Missingness mechanism (Lec 7) → correct imputation method (Lec 8) → effect on downstream model RMSE (Lec 13).</div>
+        <div class="exam-q" data-src="Pattern">Regex (Lec 11) to extract text features → TF-IDF (Lec 12) → cosine similarity for document ranking.</div>
+        <div class="exam-q" data-src="Pattern">GroupBy + filter (Lec 3) → permutation test for missingness (Lec 6/7) → choose correct test statistic.</div>
+        <div class="exam-q" data-src="Pattern">Pipeline (Lec 15) + GridSearchCV (Lec 16) → select tree depth (Lec 17) → evaluate with recall/precision (Lec 18).</div>
+        <div class="exam-q" data-src="Pattern">OHE feature engineering (Lec 14) → multicollinearity → equivalent model forms → same RMSE.</div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  DSC 80 Lecture Study Guide &nbsp;·&nbsp; Based on your notes + <a href="https://dsc80.com">dsc80.com</a> and <a href="https://practice.dsc80.com">practice.dsc80.com</a> &nbsp;·&nbsp; UC San Diego
+</footer>
+
+<script>
+function toggleLec(btn) { btn.closest('.lec-card').classList.toggle('open'); }
+function expandAll() { document.querySelectorAll('.lec-card').forEach(c => c.classList.add('open')); }
+function collapseAll() { document.querySelectorAll('.lec-card').forEach(c => c.classList.remove('open')); }
+
+window.addEventListener('scroll', () => {
+  const st = document.documentElement.scrollTop;
+  const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress-bar').style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+});
+
+function handleSearch(val) {
+  const q = val.trim().toLowerCase();
+  const note = document.getElementById('searchNote');
+  if (!q) {
+    document.querySelectorAll('.lec-card').forEach(c => { c.style.display = ''; });
+    note.classList.remove('visible');
+    return;
+  }
+  let n = 0;
+  document.querySelectorAll('.lec-card').forEach(c => {
+    if (c.textContent.toLowerCase().includes(q)) { c.style.display = ''; c.classList.add('open'); n++; }
+    else { c.style.display = 'none'; }
+  });
+  note.textContent = n === 0 ? 'No results.' : `${n} lecture${n !== 1 ? 's' : ''} match`;
+  note.classList.add('visible');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const i = document.getElementById('searchInput');
+    i.value = ''; handleSearch(''); i.blur();
+  }
+});
+
+window.addEventListener('load', () => {
+  if (location.hash) {
+    const el = document.querySelector(location.hash);
+    if (el) { el.classList.add('open'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100); }
+  }
+});
+</script>
+</body>
+</html>

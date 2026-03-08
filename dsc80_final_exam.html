@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSC 80 — Comprehensive Final Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2240;
+    --navy-mid: #1a3a5c;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --sky: #e0edff;
+    --gold: #c9952a;
+    --gold-light: #f5e6c8;
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface2: #f0f4fa;
+    --border: #dde6f0;
+    --text: #1a2535;
+    --text-mid: #3d5068;
+    --text-light: #6b829a;
+    --code-bg: #eef2f8;
+    --correct: #16a34a;
+    --correct-bg: #f0fdf4;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(15,34,64,0.08);
+    --shadow-lg: 0 8px 32px rgba(15,34,64,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: white;
+    letter-spacing: 0.01em;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3560 60%, #1e4a7a 100%);
+    padding: 72px 32px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(37,99,235,0.25), transparent);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: white;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin: 36px 0 48px;
+    box-shadow: var(--shadow);
+  }
+  .toc-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toc-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-mid);
+    font-size: 13px;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .toc-item:hover {
+    background: var(--sky);
+    color: var(--navy);
+    border-color: var(--border);
+  }
+  .toc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    background: var(--navy);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .toc-lec {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-light);
+    flex-shrink: 0;
+  }
+
+  /* ── TOPIC SECTION ── */
+  .topic-section {
+    margin-bottom: 56px;
+  }
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding: 24px 28px;
+    background: var(--navy);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-header::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .topic-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .topic-info { flex: 1; }
+  .topic-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .topic-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .topic-lectures {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+  }
+  .topic-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: var(--shadow-lg); }
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--blue);
+    color: white;
+    padding: 3px 9px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .q-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    flex: 1;
+  }
+  .q-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-light);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .q-body {
+    padding: 20px 24px;
+  }
+  .q-context {
+    background: var(--sky);
+    border-left: 3px solid var(--blue-light);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    color: var(--text-mid);
+  }
+
+  /* ── SUB-QUESTIONS ── */
+  .sub-q {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sub-q:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .sub-q-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    background: var(--sky);
+    border: 1px solid rgba(37,99,235,0.2);
+    padding: 2px 8px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .sub-q-text {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* ── CODE ── */
+  pre, code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy-mid);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    overflow-x: auto;
+    margin: 8px 0;
+    line-height: 1.5;
+    color: var(--navy);
+  }
+  code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--navy-mid);
+  }
+
+  /* ── CHOICES ── */
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 13.5px;
+    cursor: default;
+    transition: background 0.1s;
+  }
+  .choice:hover { background: var(--sky); }
+  .choice-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-light);
+    min-width: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── ANSWER BOX ── */
+  .answer-box {
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    background: #fafcff;
+    padding: 10px 14px;
+    margin: 8px 0;
+    min-height: 52px;
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* ── COLLAPSIBLE ANSWER ── */
+  .answer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-mid);
+    width: 100%;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .answer-toggle:hover {
+    background: var(--sky);
+    border-color: var(--blue-light);
+    color: var(--navy);
+  }
+  .answer-toggle .toggle-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .answer-toggle[aria-expanded="true"] .toggle-icon {
+    transform: rotate(180deg);
+  }
+  .answer-toggle[aria-expanded="true"] {
+    background: var(--correct-bg);
+    border-color: #86efac;
+    color: var(--correct);
+  }
+
+  .answer-content {
+    display: none;
+    margin-top: 10px;
+    padding: 14px 16px;
+    background: var(--correct-bg);
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .answer-content.open { display: block; animation: slideIn 0.2s ease; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .answer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--correct);
+    margin-bottom: 6px;
+  }
+  .answer-text { color: var(--text); }
+  .answer-text strong { color: var(--correct); }
+  .answer-text .correct-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: var(--correct);
+    margin: 2px 0;
+  }
+
+  /* ── REVEAL ALL BTN ── */
+  .controls-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+    color: var(--text-mid);
+  }
+  .btn:hover { background: var(--sky); border-color: var(--blue-light); color: var(--navy); }
+  .btn-primary { background: var(--navy); color: white; border-color: var(--navy); }
+  .btn-primary:hover { background: var(--navy-mid); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+  }
+  footer a { color: rgba(255,255,255,0.6); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    z-index: 200;
+    background: rgba(255,255,255,0.1);
+  }
+  #progress-bar {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ── SCORE TRACKER ── */
+  .score-badge {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    transition: all 0.2s;
+  }
+  .score-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 12px 16px; }
+    .hero { padding: 48px 16px 40px; }
+    .container { padding: 0 16px 60px; }
+    .q-header { flex-wrap: wrap; }
+    .hero-meta { gap: 20px; }
+    .score-badge { bottom: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div id="progress-bar"></div></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <span class="header-badge">DSC 80</span>
+    <span class="header-title">Comprehensive Final Exam</span>
+    <span class="header-sub">UC San Diego · practice.dsc80.com</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Practice &amp; Application of Data Science</p>
+    <h1 class="hero-title">DSC 80 <span>Final Exam</span></h1>
+    <p class="hero-subtitle">All questions from 8 past finals, reorganized by lecture topic with collapsible answers.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-num">9</span><span class="hero-stat-label">Topics</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">33</span><span class="hero-stat-label">Questions</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">8</span><span class="hero-stat-label">Past Finals</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">120+</span><span class="hero-stat-label">Sub-parts</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#topic1"><span class="toc-num">T1</span> Pandas &amp; DataFrames <span class="toc-lec">Lec 2–4</span></a>
+    <a class="toc-item" href="#topic2"><span class="toc-num">T2</span> Hypothesis &amp; Permutation Testing <span class="toc-lec">Lec 6</span></a>
+    <a class="toc-item" href="#topic3"><span class="toc-num">T3</span> Missingness &amp; Imputation <span class="toc-lec">Lec 7–8</span></a>
+    <a class="toc-item" href="#topic4"><span class="toc-num">T4</span> HTTP, HTML &amp; Web Scraping <span class="toc-lec">Lec 9–10</span></a>
+    <a class="toc-item" href="#topic5"><span class="toc-num">T5</span> Regular Expressions <span class="toc-lec">Lec 11</span></a>
+    <a class="toc-item" href="#topic6"><span class="toc-num">T6</span> Text Features &amp; NLP <span class="toc-lec">Lec 12</span></a>
+    <a class="toc-item" href="#topic7"><span class="toc-num">T7</span> Linear Regression &amp; Feature Engineering <span class="toc-lec">Lec 13–15</span></a>
+    <a class="toc-item" href="#topic8"><span class="toc-num">T8</span> Cross-Validation &amp; Decision Trees <span class="toc-lec">Lec 16–17</span></a>
+    <a class="toc-item" href="#topic9"><span class="toc-num">T9</span> Classifier Evaluation &amp; Fairness <span class="toc-lec">Lec 18</span></a>
+  </div>
+</nav>
+
+<div class="controls-bar">
+  <button class="btn" onclick="collapseAll()">Collapse All Answers</button>
+  <button class="btn btn-primary" onclick="expandAll()">Reveal All Answers</button>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 1: PANDAS -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic1">
+  <div class="topic-header">
+    <div class="topic-icon">🐼</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 1</div>
+      <div class="topic-title">Pandas &amp; DataFrames</div>
+      <div class="topic-lectures">Lectures 2–4 · Aggregating, Joining, Transforming</div>
+    </div>
+    <div class="topic-count">9 Questions</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q1</span>
+      <span class="q-title">GroupBy, idxmax, and value_counts</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">The DataFrame <code>hotels</code> has columns: <code>"Hotel Name"</code> (str), <code>"Location"</code> (str), <code>"Chain"</code> (str — "Hilton", "Marriott", "Hyatt", or "Other"), <code>"Number of Rooms"</code> (int). Hotel names are unique.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Consider: <code>summed = hotels.groupby("Chain")["Number of Rooms"].sum().idxmax()</code><br>What is <code>type(summed)</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> int</div>
+          <div class="choice"><span class="choice-letter">B</span> str</div>
+          <div class="choice"><span class="choice-letter">C</span> Series</div>
+          <div class="choice"><span class="choice-letter">D</span> DataFrame</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — str</span><br><br>The <code>groupby("Chain")</code> produces a Series indexed by chain names (strings). <code>.idxmax()</code> returns the <em>index label</em> of the maximum value — since the index contains chain name strings, the result is a <strong>str</strong>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">In one sentence, explain what <code>summed</code> represents — as if explaining to a non-data-scientist.</div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>summed is the name of the hotel chain that has the most total rooms across all its hotels in San Diego.</strong></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text"><code>curious = frame["Chain"].value_counts().idxmax()</code><br>Fill in: <code>curious</code> is guaranteed to equal <code>summed</code> only if <code>frame</code> has one row for every ______ in San Diego.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> hotel</div>
+          <div class="choice"><span class="choice-letter">B</span> hotel chain</div>
+          <div class="choice"><span class="choice-letter">C</span> hotel room</div>
+          <div class="choice"><span class="choice-letter">D</span> neighborhood</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — hotel room</span><br><br><code>curious</code> finds the most frequent Chain value. For this to equal the chain with the most <em>total rooms</em>, each row must represent one room — then the most common chain is the one with the most rooms.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q2</span>
+      <span class="q-title">GroupBy filter with complex conditions</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Parts a–d</span>
+        <div class="sub-q-text">Fill in the blanks so <code>popular_areas</code> is an array of unique neighborhoods with ≥5 hotels AND ≥1000 total rooms.</div>
+        <pre>f = lambda df: __(i)__
+popular_areas = hotels.groupby(__(ii)__).__(iii)__.__(iv)__</pre>
+        <p style="margin:8px 0 4px;font-size:13px;color:var(--text-mid)"><strong>Blank (ii)</strong> — group by which column?</p>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> "Hotel Name"</div>
+          <div class="choice"><span class="choice-letter">B</span> "Location"</div>
+          <div class="choice"><span class="choice-letter">C</span> "Chain"</div>
+        </div>
+        <p style="margin:8px 0 4px;font-size:13px;color:var(--text-mid)"><strong>Blank (iii)</strong> — which groupby method?</p>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> agg(f)</div>
+          <div class="choice"><span class="choice-letter">B</span> filter(f)</div>
+          <div class="choice"><span class="choice-letter">C</span> transform(f)</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>(i):</strong> <code>df.shape[0] >= 5 and df["Number of Rooms"].sum() >= 1000</code><br>
+          <strong>(ii):</strong> <span class="correct-choice">✓ B — "Location"</span><br>
+          <strong>(iii):</strong> <span class="correct-choice">✓ B — filter(f)</span><br>
+          <strong>(iv):</strong> <code>["Location"].unique()</code><br><br>
+          <code>filter(f)</code> keeps entire groups where the lambda returns True. After filtering, we grab unique Location values from the remaining rows.
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q3</span>
+      <span class="q-title">Merge behavior: inner vs. outer</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <pre>cond1 = hotels["Chain"] == "Marriott"
+cond2 = hotels["Location"] == "Coronado"
+combined = hotels[cond1].merge(hotels[cond2], on="Hotel Name", how=???)</pre>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">With <code>how='inner'</code>, which expression equals <code>combined.shape[0]</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> min(cond1.sum(), cond2.sum())</div>
+          <div class="choice"><span class="choice-letter">B</span> (cond1 &amp; cond2).sum()</div>
+          <div class="choice"><span class="choice-letter">C</span> cond1.sum() + cond2.sum()</div>
+          <div class="choice"><span class="choice-letter">D</span> cond1.sum() + cond2.sum() − (cond1 &amp; cond2).sum()</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — (cond1 & cond2).sum()</span><br><br>An inner merge on "Hotel Name" returns only hotels that appear in <em>both</em> filtered DataFrames — i.e., Marriott hotels in Coronado, which is exactly <code>(cond1 &amp; cond2)</code>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">With <code>how='outer'</code>, which expression equals <code>combined.shape[0]</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> min(cond1.sum(), cond2.sum())</div>
+          <div class="choice"><span class="choice-letter">B</span> (cond1 &amp; cond2).sum()</div>
+          <div class="choice"><span class="choice-letter">C</span> cond1.sum() + cond2.sum()</div>
+          <div class="choice"><span class="choice-letter">D</span> cond1.sum() + cond2.sum() − (cond1 &amp; cond2).sum()</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ D — cond1.sum() + cond2.sum() − (cond1 &amp; cond2).sum()</span><br><br>Outer merge keeps all rows from both sides. We add both counts but subtract hotels that appear in both (union formula: |A| + |B| − |A∩B|).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q4</span>
+      <span class="q-title">GroupBy aggregate, pivot_table, custom functions</span>
+      <span class="q-source">FA22</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">DataFrame <code>pts</code> has columns: <code>x</code> (int), <code>y</code> (int), <code>group</code> (str: A or B), <code>color</code> (str: red or blue). Group A has x values {1, 3, 5} and 2 red rows.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">What is the type of <code>pts.groupby('group')['x'].max()</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> int</div>
+          <div class="choice"><span class="choice-letter">B</span> float</div>
+          <div class="choice"><span class="choice-letter">C</span> pandas.Series</div>
+          <div class="choice"><span class="choice-letter">D</span> pandas.DataFrame</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — pandas.Series</span><br><br>Groupby on one column, selecting one column, then aggregating returns a Series indexed by the group keys.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">What does <code>pts.pivot_table(values='x', index='group', columns='color', aggfunc='count').loc['A', 'red']</code> evaluate to?</div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>2</strong> — counts the number of rows where group='A' AND color='red', which is 2.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text"><code>foo = lambda ser: (ser - ser.min()).max()</code><br>What does <code>pts.groupby('group')[['x','y']].aggregate(foo).loc['A','x']</code> evaluate to if group A has x values {1, 3, 5}?</div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>4</strong> — <code>foo</code> computes <code>max − min</code> (the range). For group A, x values are {1, 3, 5}: max=5, min=1, so 5 − 1 = <strong>4</strong>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q5</span>
+      <span class="q-title">GroupBy filter, merge with multiple keys</span>
+      <span class="q-source">FA23</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context"><code>bus</code>: columns <code>line</code> (int), <code>stop</code> (str), <code>time</code> (str), <code>late</code> (int). <code>stop</code> table: columns <code>line</code> (int), <code>stop</code> (str), <code>next</code> (str).</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Compute the median minutes late for the 101 bus. Fill in the blank:<br><code>bus.loc[____].median()</code></div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>bus.loc[bus['line'] == 101, 'late'].median()</code></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Compute a copy of <code>bus</code> with only bus lines that made ≥1 stop containing 'Myers Ln'.</div>
+        <pre>def f(x):
+    return ____
+bus.groupby(____).____(f)</pre>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+<pre>def f(x):
+    return x['stop'].str.contains('Myers Ln').sum() > 0
+bus.groupby('line').filter(f)</pre>
+          <code>filter(f)</code> keeps all rows of groups where f returns True. The lambda checks if <em>any</em> stop in the group contains 'Myers Ln'.
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Compute the number of buses in <code>bus</code> whose next stop is 'UTC'.</div>
+        <pre>x = stop.merge(____, on=____, how=____)
+x[____].shape[0]</pre>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+<pre>x = stop.merge(bus, on=['line', 'stop'], how='inner')
+x[x['next'] == 'UTC'].shape[0]</pre>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q6</span>
+      <span class="q-title">Pivot table, apply, chained groupby</span>
+      <span class="q-source">SP22</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context"><code>streams</code> has columns: <code>date</code>, <code>artist_names</code>, <code>track_name</code>, <code>streams</code>. 6200 rows (31 days × 200 songs). Sorted by date descending, then streams <em>ascending</em> within each date.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Complete <code>song_by_day(day, n)</code> which returns the n-th most streamed song on a given day. <strong>No sorting allowed.</strong></div>
+        <pre>def song_by_day(day, n):
+    day_str = f"2022-05-{str(day).zfill(2)}"
+    day_only = streams[__(a)__].iloc[__(b)__]
+    return __(c)__</pre>
+        <div class="answer-box">Fill in blanks (a), (b), (c)…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>(a):</strong> <code>streams['date'] == day_str</code><br>
+          <strong>(b):</strong> <code>200 - n</code> (streams are sorted ascending, so the n-th most is at index 200−n)<br>
+          <strong>(c):</strong> <code>day_only['track_name']</code>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text"><code>mystery = 31 - pivoted.apply(lambda s: s.isna().sum(), axis=1)</code><br><code>mystery.loc["pepas"]</code> evaluates to <strong>23</strong>. In one sentence, what does 23 represent?</div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>"pepas" was in the Top 200 for 23 days in May.</strong><br><br>The pivot table has one column per date. <code>isna().sum()</code> counts days the song was <em>absent</em>; subtracting from 31 gives days it was present.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Which of these could replace <code>np.max</code> in the pivot_table without changing values? Select all that apply.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> np.mean</div>
+          <div class="choice"><span class="choice-letter">B</span> np.median</div>
+          <div class="choice"><span class="choice-letter">C</span> len</div>
+          <div class="choice"><span class="choice-letter">D</span> lambda df: df.iloc[0]</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A, B, D</span><br><br>Each (track, date) cell contains exactly one value. Mean/median of a single number returns that number. <code>iloc[0]</code> of a 1-element Series returns the value. <code>len</code> would return 1 regardless of the actual value — incorrect.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q7</span>
+      <span class="q-title">Complex boolean indexing and groupby options</span>
+      <span class="q-source">WI23</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context"><code>sat</code>: columns <code>Year</code> (int, 2005–2015), <code>State</code> (str), <code># Students</code> (int), <code>Math</code> (int, 200–800), <code>Verbal</code> (int). No duplicates, no nulls.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Which of the following evaluates to the name of the state with the highest mean math score in 2007? Select all that apply.</div>
+        <pre>1. sat.loc[(sat["Math"]==sat["Math"].max()) & (sat["Year"]==2007), "State"].iloc[0]
+2. sat.loc[sat["Year"]==2007].set_index("State")["Math"].idxmax()
+3. sat.groupby("Year")["State"].max().loc[2007]
+4. sat.loc[sat["Math"]==sat.loc[sat["Year"]==2007,"Math"].max()].iloc[0].loc["State"]
+5. sat.groupby("Year").apply(lambda s: s[s["Math"]==s["Math"].max()]).reset_index(drop=True).groupby("Year")["State"].max().loc[2007]</pre>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ Options 2 and 5</span><br><br>
+          <strong>Option 1</strong>: ✗ Uses the global max Math score (not 2007's max)<br>
+          <strong>Option 2</strong>: ✓ Filters to 2007 first, then gets idxmax correctly<br>
+          <strong>Option 3</strong>: ✗ Gets alphabetically last state name, not highest Math<br>
+          <strong>Option 4</strong>: ✗ May match a row from a different year that shares the 2007 max score<br>
+          <strong>Option 5</strong>: ✓ Groups by year, finds max-Math row per year, then selects 2007
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Are <code>val1 = sat.groupby(["Year","State"]).max().reset_index()</code> and <code>val2 = sat.groupby(["Year","State","# Students"]).min().reset_index()</code> identical?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Yes</div>
+          <div class="choice"><span class="choice-letter">B</span> No</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — Yes</span><br><br>Because each (Year, State) combination is unique, each group has exactly one row. max/min of a single row returns that row. Both DataFrames are sorted by their groupby keys (which are the same columns in the same order), producing identical results.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q8</span>
+      <span class="q-title">GroupBy, string operations, apply</span>
+      <span class="q-source">FA21</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">DataFrame <code>df</code>: columns <code>Borough</code> (str, 5 unique values), <code>Building Address</code> (str), <code>Energy</code> (float).</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Write one line of code that returns the borough name with the highest median building energy usage.</div>
+        <div class="answer-box">Write your code here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>df.groupby('Borough')['Energy'].median().idxmax()</code></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Write a one-liner to normalize addresses: replace spaces with underscores, "Street"→"St", "Avenue"→"Av", convert to lowercase.</div>
+        <div class="answer-box">Write your code here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>df['Building Address'].apply(lambda x: x.replace(' ', '_').replace('Avenue', 'Av').replace('Street', 'St').lower())</code></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">What does <code>OneHotEncoder().fit_transform(df[['Borough']]).mean(axis=0)</code> return?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Array of size 5 containing the proportion of buildings in each of the five boroughs</div>
+          <div class="choice"><span class="choice-letter">B</span> Array with 0.2 in every spot</div>
+          <div class="choice"><span class="choice-letter">C</span> Array of size 5 with all zeros</div>
+          <div class="choice"><span class="choice-letter">D</span> Array of size 5 with one 1 and the rest zeros</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — proportion of buildings in each borough</span><br><br>OHE creates 5 columns (one per borough), each row gets a 1 in its borough column. The column mean = fraction of rows with that borough = proportion of buildings there.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q9</span>
+      <span class="q-title">Merge row count arithmetic</span>
+      <span class="q-source">SP22</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context"><code>today</code> has 15 rows: 3 per artist, 5 artists total. <code>genres</code> has 5 rows with artist_names and genre (2 Pop, 1 Rap, 1 Indie, 1 R&amp;B).</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">All 5 artist names overlap. Inner merge on <code>artist_names</code>. What fraction of merged rows contain "Pop"? (2 of 5 artists are Pop.) Simplify your fraction.</div>
+        <div class="answer-box">Write your fraction here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>2/5</strong><br><br>Inner merge gives 15 rows (each artist in today matches exactly once in genres). 6 rows belong to the 2 Pop artists × 3 songs each = 6. So 6/15 = <strong>2/5</strong>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Only "drake" and "olivia rodrigo" overlap. Inner merge. What fraction of merged rows contain "Pop"? (Olivia Rodrigo = Pop, Drake = Rap.)</div>
+        <div class="answer-box">Write your fraction here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>1/2</strong><br><br>Only 6 rows in merged result (3 drake + 3 olivia rodrigo). 3 are Pop (olivia). 3/6 = <strong>1/2</strong>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Same 2-overlap scenario. <strong>Outer</strong> merge. How many rows total in the merged DataFrame? (today has 5 artists × 3 songs; genres has 5 artists × 1 row each.)</div>
+        <div class="answer-box">Write your answer here…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>21 rows</strong><br><br>6 rows from matched pairs (drake + olivia rodrigo, 3 each) + 9 rows from today-only artists (3 artists × 3 songs, no match in genres) + 3 rows from genres-only artists (3 artists not in today) = 6 + 9 + 3 = <strong>18 rows</strong>. (Note: exact count depends on which 5 artists are in genres vs today.)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 2: HYPOTHESIS TESTING -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic2">
+  <div class="topic-header">
+    <div class="topic-icon">🧪</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 2</div>
+      <div class="topic-title">Hypothesis &amp; Permutation Testing</div>
+      <div class="topic-lectures">Lecture 6 · Statistical Testing</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q10</span>
+      <span class="q-title">Choosing the right test type and statistic</span>
+      <span class="q-source">WI24 / FA22</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">To assess whether missingness of <code>'is_business'</code> depends on <code>'age'</code> (continuous). What test type and statistic?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Standard hypothesis test, TVD</div>
+          <div class="choice"><span class="choice-letter">B</span> Permutation test, TVD</div>
+          <div class="choice"><span class="choice-letter">C</span> Permutation test, absolute difference in means or K-S statistic</div>
+          <div class="choice"><span class="choice-letter">D</span> Standard hypothesis test, sample mean</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C</span><br><br>We compare two sampled distributions of a <em>continuous</em> variable (<code>age</code>), so we use a permutation test. TVD is for categorical distributions. For continuous, difference-in-means works when distributions are symmetric; K-S statistic is more general. Either may be correct depending on the shapes observed.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">To assess whether missingness of <code>'age'</code> depends on <code>'is_business'</code> (categorical: yes/no/partially). What test type and statistic?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Permutation test, TVD</div>
+          <div class="choice"><span class="choice-letter">B</span> Permutation test, absolute difference in means</div>
+          <div class="choice"><span class="choice-letter">C</span> Standard hypothesis test, K-S statistic</div>
+          <div class="choice"><span class="choice-letter">D</span> Permutation test, K-S statistic</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — Permutation test, TVD</span><br><br>We compare the distribution of <code>is_business</code> (a categorical variable) between rows where age is missing vs. present. TVD is the right statistic for comparing two categorical distributions.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">H₀: crater diameter of sedimentary rock comes from same distribution as mixed rock. H₁: sedimentary craters are significantly <em>larger</em> on average. Best test statistic?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> TVD</div>
+          <div class="choice"><span class="choice-letter">B</span> K-S distance</div>
+          <div class="choice"><span class="choice-letter">C</span> Signed difference in means (sedimentary − mixed)</div>
+          <div class="choice"><span class="choice-letter">D</span> Absolute difference in means</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — Signed difference in means</span><br><br>The alternative is directional (sedimentary <em>larger</em>), so we need a signed statistic. The absolute difference loses direction. TVD is for categorical. K-S doesn't work well with discrete quantitative distributions.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q11</span>
+      <span class="q-title">Interpreting simulation/hypothesis test code</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <pre>obs = guests.groupby("is_business")["age"].median().loc["no"]
+p = 0
+for _ in range(10000):
+    s = guests.sample((guests["is_business"] == "no").sum(), replace=False)
+    sm = s["age"].median()
+    p += (obs >= sm) / 10000</pre>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">What type of test is this?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Standard hypothesis test</div>
+          <div class="choice"><span class="choice-letter">B</span> Permutation test</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — Standard hypothesis test</span><br><br>We sample random rows from the <em>entire</em> DataFrame (not shuffling a column). This simulates the null hypothesis that the age distribution of non-business travelers equals the overall population distribution.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Fill in the blanks: The alternative hypothesis is that the median age of primary occupants NOT on a business trip is _______ the median age of _______.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> greater than or equal to; all primary occupants</div>
+          <div class="choice"><span class="choice-letter">B</span> less than; all primary occupants</div>
+          <div class="choice"><span class="choice-letter">C</span> greater than; primary occupants fully on a business trip</div>
+          <div class="choice"><span class="choice-letter">D</span> not equal to; primary occupants at least partially on a business trip</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — less than; all primary occupants</span><br><br>The p-value accumulates when <code>obs >= sm</code>, meaning small p-values arise when the observed statistic is <em>unusually small</em> relative to simulated values. So the alternative is that non-business travelers have a <em>lower</em> median age than the overall population.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q12</span>
+      <span class="q-title">Permutation test conclusions and MCAR/MAR/MNAR</span>
+      <span class="q-source">WI23 / FA22</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">A permutation test for "missingness of Y depends on X" has p &lt; 0.05 (significant). True or False: Y can still be NMAR.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True</div>
+          <div class="choice"><span class="choice-letter">B</span> False</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — True</span><br><br>Finding that missingness depends on X (MAR) doesn't rule out that it also depends on the missing values themselves (NMAR). The column can be both MAR and NMAR simultaneously.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Same test has p &gt; 0.05 (not significant). True or False: Y can still be MAR.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True</div>
+          <div class="choice"><span class="choice-letter">B</span> False</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — True</span><br><br>Not rejecting the null against X doesn't mean Y is MCAR — it may still depend on some <em>other</em> column we haven't tested yet. We'd need to test against every column to conclude MCAR.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">A permutation test for missingness of <code>diameter_km</code> vs. <code>country</code> fails to reject. NMAR and MBD have been ruled out. What can we conclude?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> diameter_km is MCAR</div>
+          <div class="choice"><span class="choice-letter">B</span> diameter_km is MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> Cannot conclude without testing all other columns</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C</span><br><br>Testing one column at a time is insufficient to declare MCAR. The missingness could still depend on <code>target_rock</code>, <code>drilled</code>, or other columns.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 3: MISSINGNESS -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic3">
+  <div class="topic-header">
+    <div class="topic-icon">🔍</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 3</div>
+      <div class="topic-title">Missingness Mechanisms &amp; Imputation</div>
+      <div class="topic-lectures">Lectures 7–8 · Missing Data</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q13</span>
+      <span class="q-title">Identifying missingness mechanisms across datasets</span>
+      <span class="q-source">WI24 / FA22 / WI23 / SP24</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">In <code>guests</code>, the <code>'loyalty'</code> column is missing: most business travelers have a loyalty number, leisure travelers often don't.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — MAR</span><br><br>The probability of missingness depends on <code>is_business</code>, which is an <em>observed</em> column. This is the definition of MAR.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">The <code>'company'</code> column is missing whenever <code>is_business == 'no'</code>.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ D — Missing by Design</span><br><br>The relationship is <em>deterministic</em>: non-business travelers cannot have a company. The missingness is <strong>by design</strong>, not probabilistic.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">In <code>impacts</code>, the <code>'state'</code> column is missing if and only if the crater is not in the United States.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ D — Missing by Design</span><br><br>We can perfectly predict missingness from <code>country</code>. When missingness is fully determined by another observed variable, it's Missing by Design.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part d</span>
+        <div class="sub-q-text">In <code>sat_complete</code>, the <code>'# Students'</code> column is missing for state/year combos where SAT data was simply not collected.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — NMAR</span><br><br>The reason data is missing relates to the <em>value itself</em> — certain states didn't participate in SAT testing, which is the very thing being measured. This is Not Missing At Random.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part e</span>
+        <div class="sub-q-text">In <code>sat_complete</code>, the <code>'Math'</code> column: when <code>'# Students'</code> is missing, <code>'Math'</code> is also missing — but this depends on an observable column.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — MAR</span><br><br>Missingness of <code>Math</code> depends on whether <code># Students</code> is missing — an observable column. That's MAR.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part f</span>
+        <div class="sub-q-text">In the e-commerce <code>df</code>, the <code>'state'</code> column is NaN for electronic gift cards (no physical address needed).</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> MCAR</div><div class="choice"><span class="choice-letter">B</span> MAR</div>
+          <div class="choice"><span class="choice-letter">C</span> NMAR</div><div class="choice"><span class="choice-letter">D</span> Missing by Design</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ D — Missing by Design</span><br><br>Electronic gift cards have no shipping address by design. The missingness is fully predictable from the item category.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q14</span>
+      <span class="q-title">Custom imputation analysis</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <pre>def impute(s):
+    return s.fillna(np.random.choice(s[s.notna()]))</pre>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">True or False: <code>impute()</code> performs probabilistic imputation as defined in class.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True</div>
+          <div class="choice"><span class="choice-letter">B</span> False</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — False</span><br><br><code>np.random.choice</code> picks <em>one</em> value and fills <em>all</em> missing entries with that same value. True probabilistic imputation draws a <em>different</em> value for each missing entry, preserving the distribution. This creates a spike at the chosen value instead.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Given: <code>vals.isna().mean() = 0.2</code> and non-null stats: min=2.0, mean=4.0, max=7.0. What is the <strong>maximum possible value</strong> of <code>impute(vals).mean()</code>?</div>
+        <div class="answer-box">Show your work and give the answer…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>4.6</strong><br><br>Maximum occurs when all missing values are filled with the max non-null value (7.0):<br><br>New mean = 0.8 × 4.0 + 0.2 × 7.0 = 3.2 + 1.4 = <strong>4.6</strong></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Which statement will <strong>always</strong> evaluate to True?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> vals.std() &lt; impute(vals).std()</div>
+          <div class="choice"><span class="choice-letter">B</span> vals.std() &lt;= impute(vals).std()</div>
+          <div class="choice"><span class="choice-letter">C</span> vals.std() == impute(vals).std()</div>
+          <div class="choice"><span class="choice-letter">D</span> vals.std() &gt;= impute(vals).std()</div>
+          <div class="choice"><span class="choice-letter">E</span> vals.std() &gt; impute(vals).std()</div>
+          <div class="choice"><span class="choice-letter">F</span> None of the above</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ F — None of the above</span><br><br>The randomly chosen fill value could be near the mean (reducing std) or far from it (increasing std). Since the choice is random and also shifts the mean, no comparison is guaranteed to hold always.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q15</span>
+      <span class="q-title">Imputation effects on mean and variance</span>
+      <span class="q-source">FA22</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">We fill missing values in <code>diameter_km</code> by randomly sampling uniformly from observed (non-missing) values, drawing independently for each missing entry.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">After this probabilistic imputation, will the mean of <code>diameter_km</code> increase, decrease, or stay approximately the same?</div>
+        <div class="answer-box">Write your answer and explanation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>Stay approximately the same.</strong><br><br>We're sampling from the observed distribution, so the expected value of each fill is the observed mean. The overall mean after imputation ≈ the original observed mean.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">After this probabilistic imputation, will the variance increase, decrease, or stay approximately the same?</div>
+        <div class="answer-box">Write your answer and explanation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>Stay approximately the same.</strong><br><br>Since each missing value is drawn independently from the full observed distribution, the imputed values have the same distribution as the observed values. Unlike mean imputation (which creates a spike at the mean and reduces variance), this approach preserves the spread.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 4: WEB SCRAPING -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic4">
+  <div class="topic-header">
+    <div class="topic-icon">🌐</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 4</div>
+      <div class="topic-title">HTTP, HTML &amp; Web Scraping</div>
+      <div class="topic-lectures">Lectures 9–10 · Web Data Collection</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q16</span>
+      <span class="q-title">BeautifulSoup: tag counting and selectors</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <pre>&lt;html&gt;
+  &lt;div align="center"&gt;
+    &lt;h3&gt;Luxury Hotels in Bali&lt;/h3&gt;
+    &lt;div class="chain" name="Hilton"&gt;
+      &lt;h3 style="color: blue"&gt;Hilton Properties in Bali&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div class="chain" name="Marriott"&gt;
+      &lt;h3 style="color: red"&gt;Marriott Properties in Bali&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div __(i)__&gt;
+      __(ii)__
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/html&gt;</pre>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">With blanks (i) and (ii) left empty, what does <code>len(site.find_all("div"))</code> evaluate to?</div>
+        <div class="answer-box">Write your answer…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>4</strong> — count the div tags: 1 outer div + 1 Hilton div + 1 Marriott div + 1 blank div = 4.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Fill in the blank: <code>chain_color = lambda chain: site.____.split()[-1]</code> so that <code>chain_color("Hilton")</code> returns <code>"blue"</code>.</div>
+        <div class="answer-box">Write the expression…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>find("div", attrs={"name": chain}).find("h3").get("style")</code><br><br>This finds the div with <code>name=chain</code>, gets its h3, then reads <code>style="color: blue"</code>. <code>.split()[-1]</code> extracts the last word: <code>"blue"</code>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Fill in blanks (i) and (ii) so that: <code>len(site.find_all("div", class_="chain")) == 2</code>, <code>chain_color("Hyatt") == "purple"</code>, and <code>site.find_all("div")[-1].text == ""</code>.</div>
+        <div class="answer-box">Blank (i): ______<br>Blank (ii): ______</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>Blank (i):</strong> <code>name="Hyatt"</code> (no class="chain" to keep count at 2)<br>
+          <strong>Blank (ii):</strong> <code>&lt;h3 style="color: purple"&gt;&lt;/h3&gt;</code> (empty h3 so .text == "")
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q17</span>
+      <span class="q-title">DOM tree structure and navigation</span>
+      <span class="q-source">FA21</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">In the Data Science Courses HTML, how many children does <code>&lt;div class="course_list"&gt;</code> have? (Children: img, p, ul, p)</div>
+        <div class="answer-box">Write your answer…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>4 children</strong>: img, p (intro text), ul (with li items), p (link paragraph).</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Write a line to get the h1 header text as a string (<code>doc = bs4.BeautifulSoup(html)</code>).</div>
+        <div class="answer-box">Write your code…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>doc.find('h1').text</code></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Write code to scrape all course names into a list of strings.</div>
+        <div class="answer-box">Write your code…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>[x.text for x in doc.find_all('li')]</code></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part d</span>
+        <div class="sub-q-text">There are two links. Which returns the URL of the link in <code>div.news</code>? Select all that apply.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> doc.find_all('a')[1].attrs['href']</div>
+          <div class="choice"><span class="choice-letter">B</span> doc.find('a')[1].attrs['href']</div>
+          <div class="choice"><span class="choice-letter">C</span> doc.find('div', attrs={'class': 'news'}).find('a').attrs['href']</div>
+          <div class="choice"><span class="choice-letter">D</span> doc.find('href', attrs={'class': 'news'})</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ A and C</span><br><br>
+          B: <code>find()</code> returns one element (not a list), so <code>[1]</code> fails.<br>
+          D: There's no <code>href</code> tag — href is an <em>attribute</em>, not a tag.
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q18</span>
+      <span class="q-title">Scraping product data and HTTP issues</span>
+      <span class="q-source">SP23 / FA21</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Which expression evaluates to <code>"In Stock"</code> from the bookstore HTML's instock paragraph?</div>
+        <pre>A: soup.find('p', attrs={'class':'instock availability'}).get('icon-ok').strip()
+B: soup.find('p', attrs={'class':'instock availability'}).text.strip()
+C: soup.find('p', attrs={'class':'instock availability'}).find('i').text.strip()
+D: soup.find('div', attrs={'class':'product_price'}).find('p', attrs={'class':'instock availability'}).find('i').text.strip()</pre>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ B</span><br><br>
+          A: Error — <code>.get('icon-ok')</code> looks for an attribute named <code>icon-ok</code>, which doesn't exist.<br>
+          C &amp; D: <code>.find('i').text</code> returns empty string (the <code>&lt;i&gt;</code> tag has no text content).<br>
+          B: <code>.text</code> on the <code>&lt;p&gt;</code> tag returns "In stock" (the text node inside the paragraph).
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Your scraping code starts but never finishes — no error is raised. What is the most likely cause?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> A large GIF on the page hasn't stopped playing</div>
+          <div class="choice"><span class="choice-letter">B</span> Too many requests in too short a time — the server is timing you out</div>
+          <div class="choice"><span class="choice-letter">C</span> The page contains a Unicode character requests cannot parse</div>
+          <div class="choice"><span class="choice-letter">D</span> The page changed, causing requests to enter an infinite loop</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B</span><br><br>Rate limiting / server timeouts cause the connection to hang without raising an exception. This is a common scraping issue — add delays between requests (<code>time.sleep()</code>) to avoid it.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 5: REGEX -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic5">
+  <div class="topic-header">
+    <div class="topic-icon">🔤</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 5</div>
+      <div class="topic-title">Regular Expressions</div>
+      <div class="topic-lectures">Lecture 11 · Pattern Matching</div>
+    </div>
+    <div class="topic-count">4 Questions</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q19</span>
+      <span class="q-title">re.findall pattern analysis</span>
+      <span class="q-source">SP23</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Input string: <code>'my cat is hungry, concatenate!, catastrophe! What a cat!'</code></div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Which pattern generates <code>['my', 'a']</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> <code>\b([a-z]*)cat\b</code></div>
+          <div class="choice"><span class="choice-letter">B</span> <code>\b[a-z]*\scat\b</code></div>
+          <div class="choice"><span class="choice-letter">C</span> <code>([a-z]*)\scat\b</code></div>
+          <div class="choice"><span class="choice-letter">D</span> <code>\b([a-z]*\scat)\b</code></div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — <code>([a-z]*)\scat\b</code></span><br><br>Matches a word followed by a space then "cat" as a whole word. The capturing group <code>([a-z]*)</code> captures just the word before the space: "my" and "a". Option A would capture "" twice (no space required).</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Which pattern generates <code>['concatenate']</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> <code>\b.*cat.*\b</code></div>
+          <div class="choice"><span class="choice-letter">B</span> <code>[a-z]*cat[a-z]*</code></div>
+          <div class="choice"><span class="choice-letter">C</span> <code>[a-z]+cat[a-z]+</code></div>
+          <div class="choice"><span class="choice-letter">D</span> <code>\b[a-z]*cat[a-z]*\b</code></div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — <code>[a-z]+cat[a-z]+</code></span><br><br>Requires at least one letter on <em>both</em> sides of "cat". "cat" alone doesn't match (nothing before). "catastrophe" matches but "cat" doesn't. Only "concatenate" has letters on both sides.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Which pattern generates <code>['cat', 'concatenate', 'catastrophe', 'cat']</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> <code>.*cat.*</code></div>
+          <div class="choice"><span class="choice-letter">B</span> <code>\b.*cat.*\b</code></div>
+          <div class="choice"><span class="choice-letter">C</span> <code>\b[a-z]*cat[a-z]*\b</code></div>
+          <div class="choice"><span class="choice-letter">D</span> <code>\b[a-z]+cat[a-z]+\b</code></div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — <code>\b[a-z]*cat[a-z]*\b</code></span><br><br>Matches any whole word containing "cat" as a substring (0+ letters on each side). Option D would exclude standalone "cat" (requires 1+ on each side). Option A greedily matches the whole string.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q20</span>
+      <span class="q-title">Availability strings and price patterns</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Write regex <code>exp1</code> so <code>re.findall(exp1, avail)</code> returns <code>['Standard', 'Suite', 'Deluxe']</code> (letters only, no numbers, followed by ": Available").</div>
+        <pre>avail = "Standard: Available, This23: Available, Suite: Available, Economy: Not Available, Deluxe: Available"
+exp1 = r"_____________"</pre>
+        <div class="answer-box">Write your regex…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><code>r"([A-Za-z]+): Available"</code><br><br><code>[A-Za-z]+</code> matches only letters (no digits), <code>: Available</code> is the literal suffix. The capturing group returns just the room name.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text"><code>prices = "Standard room: $120, $2.Deluxe room: $200.75, Other: 402.99, Suite: $350.25"</code><br>What does <code>re.findall(r'\$\d+\.\d{2}$', prices)</code> evaluate to?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> ['$200.75', '$402.99', '$350.25']</div>
+          <div class="choice"><span class="choice-letter">B</span> ['200.75', '402.99', '350.25']</div>
+          <div class="choice"><span class="choice-letter">C</span> ['$350.25']</div>
+          <div class="choice"><span class="choice-letter">D</span> ['$200.75', '$350.25']</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — ['$350.25']</span><br><br>The <code>$</code> at the end of the pattern anchors to the end of the string, so only the last price <code>$350.25</code> matches.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">What does <code>re.findall(r'\$?(\d+\.\d{2})', prices)</code> evaluate to?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> ['$200.75', '$402.99', '$350.25']</div>
+          <div class="choice"><span class="choice-letter">B</span> ['200.75', '402.99', '350.25']</div>
+          <div class="choice"><span class="choice-letter">C</span> ['$350.25']</div>
+          <div class="choice"><span class="choice-letter">D</span> ['$200.75', '$350.25']</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — ['200.75', '402.99', '350.25']</span><br><br><code>\$?</code> optionally matches a dollar sign but it's <em>outside</em> the capturing group. Only the group content <code>(\d+\.\d{2})</code> is returned by findall. Matches all three prices regardless of dollar sign.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q21</span>
+      <span class="q-title">Parsing time strings with regex groups</span>
+      <span class="q-source">FA23</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Goal: parse times like <code>'12pm'</code> → <code>(12, 0, 'pm')</code> and <code>'1:15pm'</code> → <code>(1, 15, 'pm')</code>.</div>
+      <pre>def convert(y1, y2, y3):
+    return int(y1), int(y2) if y2 else 0, y3</pre>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Which implementations correctly handle both <code>'12pm'</code> (no colon) and <code>'1:15pm'</code> (with colon)? Select all that apply.</div>
+        <pre>A: def parse(x):
+       res = x[:-2].split(':')
+       return convert(res[0], res[1] if len(res)==2 else 0, x[-2:])
+
+B: def parse(x):
+       res = re.match(r'(\d+):(\d+)([apm]{2})', x).groups()
+       return convert(res[0], res[1], res[2])
+
+C: def parse(x):
+       res = re.match(r'(\d+)(:(\d+))?(am|pm)', x).groups()
+       return convert(res[0], res[2], res[3])</pre>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ A and C</span><br><br>
+          <strong>A</strong>: Strips am/pm with <code>x[:-2]</code>, splits on colon. Works for both formats.<br>
+          <strong>B</strong>: Requires a colon — fails on <code>'12pm'</code>.<br>
+          <strong>C</strong>: <code>(:(\d+))?</code> makes the colon+minutes optional. <code>.groups()</code> returns <code>(hour, ':min' or None, min or None, ampm)</code>; res[2] is the minutes group.
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q22</span>
+      <span class="q-title">Extracting ounce quantities from product names</span>
+      <span class="q-source">SP24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Product names with expected ounce extraction: <code>'3.5 oz Pouches'</code>→3.5, <code>'1.75 Ounce'</code>→1.75, <code>'3 oz Tube'</code>→3, <code>'13.2 oz. Cans'</code>→13.2, <code>'2!6 oz'</code>→6.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">For <code>regex = r'([\d.]+) oz'</code>, which index will NOT be matched correctly?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 0 (3.5 oz Pouches)</div>
+          <div class="choice"><span class="choice-letter">B</span> 1 (1.75 Ounce)</div>
+          <div class="choice"><span class="choice-letter">C</span> 2 (3 oz Tube)</div>
+          <div class="choice"><span class="choice-letter">D</span> 3 (13.2 oz. Cans)</div>
+          <div class="choice"><span class="choice-letter">E</span> 4 (2!6 oz)</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — index 1 (1.75 Ounce)</span><br><br>The pattern looks for " oz" but index 1 uses "Ounce" (not "oz"). The pattern won't match it at all.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">For <code>regex = r'(\d+?.\d+) oz|Ounce'</code>, which indexes will NOT be matched correctly? Select all that apply.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Index 0</div>
+          <div class="choice"><span class="choice-letter">B</span> Index 1</div>
+          <div class="choice"><span class="choice-letter">C</span> Index 2</div>
+          <div class="choice"><span class="choice-letter">D</span> Index 3</div>
+          <div class="choice"><span class="choice-letter">E</span> Index 4</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B, C, E (indexes 1, 2, 4)</span><br><br>
+          Index 1: "Ounce" branch captures nothing (no group in the Ounce alt)<br>
+          Index 2: "3 oz" needs <em>two</em> digit groups separated by "." — but 3 is a single digit with no decimal; pattern requires <code>\d+?.\d+</code><br>
+          Index 4: "2!6 oz" — the <code>.</code> (any char) matches "!", but the expected output is 6 only (after the !), not "2!6"
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 6: TEXT / NLP -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic6">
+  <div class="topic-header">
+    <div class="topic-icon">📝</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 6</div>
+      <div class="topic-title">Text Features &amp; NLP</div>
+      <div class="topic-lectures">Lecture 12 · TF-IDF, Bag of Words, Language Models</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q23</span>
+      <span class="q-title">TF-IDF calculations</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Corpus: 96 TripAdvisor reviews for the Catamaran Resort. Gabriel's favorite: <code>"close to the beach but far from the beach beach"</code></div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">What is the TF (term frequency) of "beach" in Gabriel's review? Give a simplified fraction.</div>
+        <div class="answer-box">TF = _____ / _____ = _____</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>TF = 3/10</strong><br><br>The review has 10 words. "beach" appears 3 times. TF = 3/10.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">The TF-IDF of "beach" = 9/10 (log base 2). How many reviews contain "beach"?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 3</div><div class="choice"><span class="choice-letter">B</span> 6</div>
+          <div class="choice"><span class="choice-letter">C</span> 8</div><div class="choice"><span class="choice-letter">D</span> 12</div>
+          <div class="choice"><span class="choice-letter">E</span> 16</div><div class="choice"><span class="choice-letter">F</span> 24</div>
+          <div class="choice"><span class="choice-letter">G</span> 32</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ D — 12</span><br><br>
+          TF-IDF = TF × IDF, so IDF = (9/10) ÷ (3/10) = <strong>3</strong><br>
+          IDF = log₂(96 / df) = 3<br>
+          2³ = 96/df → df = 96/8 = <strong>12</strong>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q24</span>
+      <span class="q-title">Cosine similarity between document vectors</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Three BoW vectors over {taco, sand}: <strong>r₁ = [2, 3]</strong>, <strong>r₂ = [4, 4]</strong>, <strong>r₃ = [6, 4]</strong>. Formula: cos(a,b) = (a·b) / (||a|| × ||b||)</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Compute cosine similarity of r₁ and r₂. Show work.</div>
+        <div class="answer-box">Calculation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          r₁·r₂ = 2×4 + 3×4 = 8 + 12 = 20<br>
+          ||r₁|| = √(4+9) = √13 &nbsp;&nbsp; ||r₂|| = √(16+16) = √32 = 4√2<br>
+          cos(r₁,r₂) = 20 / (√13 × 4√2) = 20 / (4√26) = <strong>5/√26 ≈ 0.981</strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Compute cosine similarity of r₁ and r₃.</div>
+        <div class="answer-box">Calculation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          r₁·r₃ = 2×6 + 3×4 = 12 + 12 = 24<br>
+          ||r₃|| = √(36+16) = √52 = 2√13<br>
+          cos(r₁,r₃) = 24 / (√13 × 2√13) = 24 / (2×13) = 24/26 = <strong>12/13 ≈ 0.923</strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Which pair(s) are most similar? Select all that apply.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> r₁ and r₂</div>
+          <div class="choice"><span class="choice-letter">B</span> r₁ and r₃</div>
+          <div class="choice"><span class="choice-letter">C</span> r₂ and r₃</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ A and C — r₁&r₂ and r₂&r₃</span><br><br>
+          cos(r₁,r₂) = cos(r₂,r₃) = 5/√26 ≈ 0.981 (both higher than cos(r₁,r₃) = 12/13 ≈ 0.923).
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q25</span>
+      <span class="q-title">Bigram language model probabilities</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Corpus (each character = one token): <code>ABABRACABABRA</code> (length 13: 6 A's, 4 B's, 1 C, 2 R's)</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">What is P(ABRA) using a bigram model? Show all conditional probabilities.</div>
+        <div class="answer-box">P(A) = &nbsp;&nbsp;&nbsp; P(B|A) = &nbsp;&nbsp;&nbsp; P(R|B) = &nbsp;&nbsp;&nbsp; P(A|R) = &nbsp;&nbsp;&nbsp; P(ABRA) = </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>P(A)</strong> = 6/13 (6 A's out of 13 tokens)<br>
+          <strong>P(B|A)</strong> = 4/5 (A is followed by B in 4 of 5 positions where A has a successor)<br>
+          <strong>P(R|B)</strong> = 2/4 = 1/2 (B is followed by R in 2 of 4 cases)<br>
+          <strong>P(A|R)</strong> = 2/2 = 1 (R is always followed by A)<br><br>
+          <strong>P(ABRA) = (6/13) × (4/5) × (1/2) × 1 = 24/130 = <span style="color:var(--correct)">12/65</span></strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Let [AB]ⁿ = AB repeated n times. It is always true that P([AB]ⁿ) = 2p·(c/d)^k where p = P(ABRA). Find c, d (not depending on n), and k (depends on n).</div>
+        <div class="answer-box">c = ___    d = ___    k = ___</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          P(AB) = P(A)·P(B|A) = (6/13)·(4/5) = 24/65 = 2p ✓<br>
+          Each additional AB multiplies by P(A|B)·P(B|A) = (1/2)·(4/5) = 4/10 = <strong>2/5</strong><br><br>
+          <strong>c = 2, d = 5, k = n − 1</strong><br><br>
+          (The first AB has a different probability from P(A) not being conditional on B, so the (c/d) factor applies n−1 times after the first pair.)
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 7: LINEAR REGRESSION -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic7">
+  <div class="topic-header">
+    <div class="topic-icon">📈</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 7</div>
+      <div class="topic-title">Linear Regression &amp; Feature Engineering</div>
+      <div class="topic-lectures">Lectures 13–15 · Modeling</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q26</span>
+      <span class="q-title">Linear regression with one-hot encoding</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">H₁(x) = w₁·price + w₂·is_Marriott + w₃·is_Hilton + w₄·is_Other &nbsp;|&nbsp; w* = [−0.5, 200, 300, 50]</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">The Marriott Marquis (chain=Marriott, avg price=$250). How many open rooms does H₁ predict?</div>
+        <div class="answer-box">Show your calculation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          H₁ = (−0.5)(250) + (200)(1) + (300)(0) + (50)(0)<br>
+          = −125 + 200 = <strong>75 rooms</strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">The hotel actually has 45 open rooms. What is the squared loss?</div>
+        <div class="answer-box">Show your calculation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">(75 − 45)² = 30² = <strong>900</strong></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">True or False: Because squared loss ≠ 0, there were no Marriott hotels with avg price $250 in the training set.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True</div>
+          <div class="choice"><span class="choice-letter">B</span> False</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — False</span><br><br>A best-fit line doesn't pass through every training point. Non-zero loss at a point doesn't mean that point was absent from training data.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q27</span>
+      <span class="q-title">Multicollinearity and equivalent models</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">H₂(x) = β₀ + β₁·price + β₂·is_Marriott + β₃·is_Hilton &nbsp;(no is_Other, with intercept)</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">True or False: The training RMSE of H₂ equals the training RMSE of H₁.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True</div>
+          <div class="choice"><span class="choice-letter">B</span> False</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — True</span><br><br>H₁ has multicollinearity (is_Marriott + is_Hilton + is_Other = 1 always), but H₂ replaces this with an intercept that serves the same role. The two models express the same function space and achieve the same minimum error.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Given β₀* = 50, find β₁*, β₂*, β₃* (given w* = [−0.5, 200, 300, 50]).</div>
+        <div class="answer-box">β₁* = ___    β₂* = ___    β₃* = ___</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>β₁* = −0.5</strong> (same slope for price)<br>
+          <strong>β₂* = 150</strong> (was 200 for Marriott; now 50 is handled by intercept, so 200 − 50 = 150)<br>
+          <strong>β₃* = 250</strong> (was 300 for Hilton; 300 − 50 = 250)<br><br>
+          Check: "Other" hotel predicted value = β₀ + β₁·price + 0 + 0 = 50 + (−0.5)·price, matching w₁·price + w₄ = (−0.5)·price + 50 ✓
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q28</span>
+      <span class="q-title">Feature engineering principles</span>
+      <span class="q-source">FA21 / General</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">When building a linear regression model with a categorical variable having k unique values and including an intercept, how many OHE columns should you include to avoid multicollinearity?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> k</div>
+          <div class="choice"><span class="choice-letter">B</span> k − 1</div>
+          <div class="choice"><span class="choice-letter">C</span> k + 1</div>
+          <div class="choice"><span class="choice-letter">D</span> Any — multicollinearity doesn't matter for predictions</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — k − 1</span><br><br>With an intercept, if you include all k OHE columns they sum to 1, which is perfectly collinear with the intercept. Drop one (the "reference" category) to avoid this. The dropped category's effect is captured by the intercept.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">In a sklearn Pipeline, why must all transformers (scalers, encoders) be fit only on training data?</div>
+        <div class="answer-box">Write your explanation…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">Fitting on test data causes <strong>data leakage</strong> — the model indirectly "sees" test data during training. For example, fitting a StandardScaler on all data means the training normalization uses the test set's mean/std, giving an optimistic (overly low) estimate of test error. Pipelines prevent this by ensuring <code>fit_transform</code> is called only on training folds.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 8: CV & DECISION TREES -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic8">
+  <div class="topic-header">
+    <div class="topic-icon">🌲</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 8</div>
+      <div class="topic-title">Cross-Validation, Decision Trees &amp; Random Forests</div>
+      <div class="topic-lectures">Lectures 16–17 · Model Selection</div>
+    </div>
+    <div class="topic-count">3 Questions</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q29</span>
+      <span class="q-title">K-fold cross-validation arithmetic</span>
+      <span class="q-source">WI24 / SP23</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Diego tests 5 candidate values of <code>context_length</code> using k-fold CV on 1200 training rows.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">How many total times is a model fit?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 4k</div>
+          <div class="choice"><span class="choice-letter">B</span> 5k</div>
+          <div class="choice"><span class="choice-letter">C</span> 240k</div>
+          <div class="choice"><span class="choice-letter">D</span> 6000(k−1)</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — 5k</span><br><br>For each of 5 hyperparameter values, we fit k models (one per fold). Total = 5 × k.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Each fit appends training set size to <code>sizes</code>. What is <code>sum(sizes)</code>?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 5k</div>
+          <div class="choice"><span class="choice-letter">B</span> 240(k−1)</div>
+          <div class="choice"><span class="choice-letter">C</span> 6000(k−1)</div>
+          <div class="choice"><span class="choice-letter">D</span> 6000k</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — 6000(k−1)</span><br><br>Each fit trains on (k−1)/k of 1200 rows = 1200(k−1)/k. This happens 5k times:<br>5k × 1200(k−1)/k = 5 × 1200 × (k−1) = <strong>6000(k−1)</strong></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">GridSearchCV with DecisionTreeClassifier: 10 values of max_depth, 5 of min_samples_split, 2 of criterion. cv=8. Total models trained?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 100</div>
+          <div class="choice"><span class="choice-letter">B</span> 800</div>
+          <div class="choice"><span class="choice-letter">C</span> 1600</div>
+          <div class="choice"><span class="choice-letter">D</span> 8</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — 800</span><br><br>10 × 5 × 2 = 100 hyperparameter combinations × 8 folds = <strong>800</strong> total model fits.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part d</span>
+        <div class="sub-q-text">After fitting: <code>searcher.cv_results_['mean_test_score'].shape[0]</code> = ?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 8</div>
+          <div class="choice"><span class="choice-letter">B</span> 100</div>
+          <div class="choice"><span class="choice-letter">C</span> 800</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — 100</span><br><br><code>mean_test_score</code> averages across the 8 folds, giving one value per hyperparameter combination: 10 × 5 × 2 = <strong>100</strong> entries.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q30</span>
+      <span class="q-title">Validation curves and bias-variance tradeoff</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">As <code>context_length</code> increases, training error increases. Best validation error is at context_length=100.</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">As <code>context_length</code> increases, model complexity ______.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Increases</div>
+          <div class="choice"><span class="choice-letter">B</span> Decreases</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — Decreases</span><br><br>Higher complexity → lower training error. Since training error <em>increases</em> with context_length, complexity must <em>decrease</em>.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Choosing context_length &gt; 100 means our model will:</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Overfit — high variance, low bias</div>
+          <div class="choice"><span class="choice-letter">B</span> Underfit — high bias, low variance</div>
+          <div class="choice"><span class="choice-letter">C</span> Overfit — low variance, low bias</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — Underfit, high bias</span><br><br>Higher context_length = less complexity = underfitting. The model is too simple to capture the data, resulting in high bias and high training error.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q31</span>
+      <span class="q-title">Decision tree entropy</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">A node has 12 points: 4 positives (+) and 8 negatives (○). Entropy = −∑ pC log₂(pC).<br><strong>Split 1</strong>: Yes={++○○○○}, No={++○○○○} | <strong>Split 2</strong>: Yes={++○○○○○○○}, No={++○} | <strong>Split 3</strong>: Yes={○}, No={++++○○○○○○○}</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">Which nodes have the SAME entropy as the original node (4+, 8○, ratio 1:2)? Select all that apply.</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Split 1's Yes node {++○○○○}</div>
+          <div class="choice"><span class="choice-letter">B</span> Split 1's No node {++○○○○}</div>
+          <div class="choice"><span class="choice-letter">C</span> Split 2's Yes node {++○○○○○○○}</div>
+          <div class="choice"><span class="choice-letter">D</span> Split 2's No node {++○}</div>
+          <div class="choice"><span class="choice-letter">E</span> Split 3's Yes node {○}</div>
+          <div class="choice"><span class="choice-letter">F</span> Split 3's No node {++++○○○○○○○}</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ A, B, D</span><br><br>
+          Entropy depends only on class proportions. Original = 4/12 positive = 1/3.<br>
+          Split 1 Yes: 2/6 = 1/3 ✓ &nbsp; Split 1 No: 2/6 = 1/3 ✓<br>
+          Split 2 Yes: 2/9 ✗ &nbsp; Split 2 No: 2/3 (complement of 1/3) ✓ (same entropy!)<br>
+          Split 3 Yes: 0/1 = 0 ✗ &nbsp; Split 3 No: 4/11 ✗
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Which node(s) have the LOWEST entropy?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Split 1's Yes node</div>
+          <div class="choice"><span class="choice-letter">B</span> Split 2's Yes node</div>
+          <div class="choice"><span class="choice-letter">C</span> Split 3's Yes node {○} — pure negative</div>
+          <div class="choice"><span class="choice-letter">D</span> Split 3's No node</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — Split 3's Yes node</span><br><br>This node contains only 1 negative point — it is a pure node. Pure nodes have entropy = 0, the minimum possible.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TOPIC 9: CLASSIFIER EVALUATION -->
+<!-- ════════════════════════════════════════ -->
+<section class="topic-section" id="topic9">
+  <div class="topic-header">
+    <div class="topic-icon">🎯</div>
+    <div class="topic-info">
+      <div class="topic-num">Topic 9</div>
+      <div class="topic-title">Classifier Evaluation &amp; Model Fairness</div>
+      <div class="topic-lectures">Lecture 18 · Evaluation Metrics</div>
+    </div>
+    <div class="topic-count">2 Questions</div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q32</span>
+      <span class="q-title">Confusion matrix: precision, recall, accuracy algebra</span>
+      <span class="q-source">WI24</span>
+    </div>
+    <div class="q-body">
+      <div class="q-context">Confusion matrix (positive = "has pool"): TP=8, FP=5, FN=B (unknown), TN=A (unknown).</div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">What is the precision? Give a simplified fraction.</div>
+        <div class="answer-box">Precision = TP / (TP + FP) = _____ / _____ = _____</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><strong>8 / (8 + 5) = 8/13</strong></div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">For recall to equal precision (8/13), B must equal:</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> 2</div><div class="choice"><span class="choice-letter">B</span> 3</div>
+          <div class="choice"><span class="choice-letter">C</span> 5</div><div class="choice"><span class="choice-letter">D</span> 8</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ C — B = 5</span><br><br>
+          Recall = TP / (TP + FN) = 8 / (8 + B)<br>
+          Set equal to precision: 8/(8+B) = 8/13 → 8+B = 13 → <strong>B = 5</strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">Now both A and B are unknown. For recall to equal accuracy, which equation must hold?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> A + B = 40</div>
+          <div class="choice"><span class="choice-letter">B</span> A − B = 40</div>
+          <div class="choice"><span class="choice-letter">C</span> A × B = 40</div>
+          <div class="choice"><span class="choice-letter">D</span> A / B = 40</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <span class="correct-choice">✓ C — A × B = 40</span><br><br>
+          Recall = 8/(B+8) &nbsp;&nbsp; Accuracy = (A+8)/(A+B+13)<br>
+          Set equal: 8/(B+8) = (A+8)/(A+B+13)<br>
+          8(A+B+13) = (A+8)(B+8)<br>
+          8A+8B+104 = AB+8A+8B+64<br>
+          104 = AB+64 → <strong>AB = 40</strong>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">Q33</span>
+      <span class="q-title">Precision-recall tradeoffs and imbalanced classes</span>
+      <span class="q-source">SP23</span>
+    </div>
+    <div class="q-body">
+      <div class="sub-q">
+        <span class="sub-q-label">Part a</span>
+        <div class="sub-q-text">A logistic spam detector varies its threshold generating a precision-recall curve. Which point corresponds to the highest threshold?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> High recall, low precision (model predicts everything as spam)</div>
+          <div class="choice"><span class="choice-letter">B</span> High precision, low recall (model very selective — only predicts spam when very confident)</div>
+          <div class="choice"><span class="choice-letter">C</span> Balanced precision and recall</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — High precision, low recall</span><br><br>A high threshold means the model only predicts "Spam" when very confident (output ≥ high value). Few things are predicted as spam → most actual spam is missed (low recall), but those predicted as spam are almost always truly spam (high precision).</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part b</span>
+        <div class="sub-q-text">Confusion matrix: FN=5, TN=50, recall=0.75, precision=0.6. Find TP (X) and FP (Y).</div>
+        <div class="answer-box">Show your algebra for X and Y…</div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text">
+          <strong>Recall</strong> = TP/(TP+FN) → 0.75 = X/(X+5) → 0.75X+3.75 = X → X = <strong>15</strong><br>
+          <strong>Precision</strong> = TP/(TP+FP) → 0.6 = 15/(15+Y) → 9+0.6Y = 15 → Y = <strong>10</strong>
+        </div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part c</span>
+        <div class="sub-q-text">A depression detector has 80% "not depressed" samples. Which metric is NOT suitable?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> Precision</div>
+          <div class="choice"><span class="choice-letter">B</span> Recall</div>
+          <div class="choice"><span class="choice-letter">C</span> Accuracy</div>
+          <div class="choice"><span class="choice-letter">D</span> F1 Score</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ C — Accuracy</span><br><br>With 80% negative class, a trivial classifier that always predicts "not depressed" achieves 80% accuracy. Accuracy doesn't distinguish majority-class correct predictions from minority-class ones.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part d</span>
+        <div class="sub-q-text">For a binary depression medical test, which is more important — high precision or high recall?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> High precision (minimize false positives)</div>
+          <div class="choice"><span class="choice-letter">B</span> High recall (minimize false negatives)</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — High recall</span><br><br>Missing a depressed patient (false negative) is more dangerous than flagging a healthy one for further testing. In medical screening, we minimize false negatives — it's worse to miss a condition than to over-investigate.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part e</span>
+        <div class="sub-q-text">For determining whether someone committed a crime, which is more important?</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> High precision</div>
+          <div class="choice"><span class="choice-letter">B</span> High recall</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ A — High precision</span><br><br>Punishing an innocent person (false positive) is a serious injustice. "Better that ten guilty persons escape than one innocent suffer." We minimize false positives.</div></div>
+      </div>
+      <div class="sub-q">
+        <span class="sub-q-label">Part f</span>
+        <div class="sub-q-text">An important legitimate email ends up in the spam folder. This is a:</div>
+        <div class="choices">
+          <div class="choice"><span class="choice-letter">A</span> True positive</div>
+          <div class="choice"><span class="choice-letter">B</span> False positive</div>
+          <div class="choice"><span class="choice-letter">C</span> False negative</div>
+          <div class="choice"><span class="choice-letter">D</span> True negative</div>
+        </div>
+        <button class="answer-toggle" aria-expanded="false" onclick="toggleAnswer(this)"><span class="toggle-icon">▼</span> Show Answer</button>
+        <div class="answer-content"><div class="answer-label">Answer</div><div class="answer-text"><span class="correct-choice">✓ B — False positive</span><br><br>Positive = predicted spam. The email was predicted as spam (positive) but was actually legitimate (not spam). Therefore it's a <strong>false positive</strong>.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- END NOTE -->
+<div style="text-align:center;padding:48px 0 24px;color:var(--text-light);font-size:13px;">
+  <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy);margin-bottom:8px;">— End of Exam —</div>
+  <div>33 questions · 120+ sub-parts · Sources: WI24, FA23, SP24, SP23, WI23, FA22, SP22, FA21</div>
+  <div style="margin-top:4px;font-family:'DM Mono',monospace;font-size:11px;">practice.dsc80.com · UC San Diego</div>
+</div>
+
+</div><!-- /container -->
+
+<div class="score-badge" id="scoreBadge">
+  <span class="score-dot"></span>
+  <span id="scoreText">0 / 33 revealed</span>
+</div>
+
+<footer>
+  DSC 80 Comprehensive Final Exam &nbsp;·&nbsp; Questions sourced from <a href="https://practice.dsc80.com/" target="_blank">practice.dsc80.com</a> &nbsp;·&nbsp; UC San Diego
+</footer>
+
+<script>
+  let revealedCount = 0;
+  const totalQuestions = 33;
+
+  function toggleAnswer(btn) {
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.contains('open');
+    content.classList.toggle('open');
+    btn.setAttribute('aria-expanded', !isOpen);
+    btn.innerHTML = isOpen
+      ? '<span class="toggle-icon">▼</span> Show Answer'
+      : '<span class="toggle-icon">▼</span> Hide Answer';
+    updateScore();
+  }
+
+  function updateScore() {
+    const open = document.querySelectorAll('.answer-content.open').length;
+    document.getElementById('scoreText').textContent = open + ' / ' + document.querySelectorAll('.answer-content').length + ' revealed';
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.answer-content').forEach(c => c.classList.add('open'));
+    document.querySelectorAll('.answer-toggle').forEach(b => {
+      b.setAttribute('aria-expanded', 'true');
+      b.innerHTML = '<span class="toggle-icon">▼</span> Hide Answer';
+    });
+    updateScore();
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.answer-toggle').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<span class="toggle-icon">▼</span> Show Answer';
+    });
+    updateScore();
+  }
+
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+</script>
+</body>
+</html>

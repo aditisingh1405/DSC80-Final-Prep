@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSC 80 — Study Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2240;
+    --navy-mid: #1a3a5c;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --sky: #e0edff;
+    --gold: #c9952a;
+    --gold-light: #f5e6c8;
+    --bg: #f7f9fc;
+    --surface: #ffffff;
+    --surface2: #f0f4fa;
+    --border: #dde6f0;
+    --text: #1a2535;
+    --text-mid: #3d5068;
+    --text-light: #6b829a;
+    --code-bg: #eef2f8;
+    --correct: #16a34a;
+    --correct-bg: #f0fdf4;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(15,34,64,0.08);
+    --shadow-lg: 0 8px 32px rgba(15,34,64,0.12);
+    --shadow-xl: 0 20px 60px rgba(15,34,64,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; min-height: 100vh; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 200; background: rgba(255,255,255,0.1); }
+  #progress-bar { height: 100%; background: var(--gold); width: 0%; transition: width 0.1s; }
+
+  /* ── HEADER ── */
+  .site-header { background: var(--navy); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+  .header-inner { max-width: 1100px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 20px; }
+  .header-badge { background: var(--gold); color: var(--navy); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+  .header-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: white; letter-spacing: 0.01em; }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-left: auto; white-space: nowrap; }
+
+  /* ── HERO ── */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a3560 60%, #1e4a7a 100%); padding: 80px 32px 64px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(37,99,235,0.25), transparent); }
+  .hero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+  .hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(38px, 6vw, 62px); color: white; line-height: 1.1; margin-bottom: 14px; }
+  .hero-title span { color: var(--gold); font-style: italic; }
+  .hero-subtitle { font-size: 16px; color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 40px; }
+  .hero-meta { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'DM Serif Display', serif; font-size: 30px; color: white; display: block; line-height: 1; }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 4px; }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); margin: 52px 0 6px; display: flex; align-items: center; gap: 14px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-desc { font-size: 13.5px; color: var(--text-light); margin-bottom: 24px; }
+
+  /* ── MAIN RESOURCE CARDS ── */
+  .resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .resource-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+  .resource-card:hover { box-shadow: var(--shadow-xl); transform: translateY(-3px); }
+
+  .card-top { background: var(--navy); padding: 28px 28px 24px; position: relative; overflow: hidden; }
+  .card-top::after { content: ''; position: absolute; right: -24px; top: -24px; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .card-top::before { content: ''; position: absolute; right: 20px; bottom: -30px; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+  .card-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); background: rgba(201,149,42,0.15); border: 1px solid rgba(201,149,42,0.3); padding: 3px 8px; border-radius: 3px; display: inline-block; margin-bottom: 14px; position: relative; z-index: 1; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: white; line-height: 1.15; margin-bottom: 8px; position: relative; z-index: 1; }
+  .card-subtitle { font-size: 13px; color: rgba(255,255,255,0.55); position: relative; z-index: 1; }
+
+  .card-body { padding: 22px 28px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .card-desc { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+  .card-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 5px; background: var(--surface2); border: 1px solid var(--border); font-size: 12px; color: var(--text-mid); }
+  .stat-chip-num { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--navy); }
+
+  .card-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic-pill { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; background: var(--sky); color: var(--blue); border: 1px solid rgba(37,99,235,0.2); }
+
+  .card-cta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+  .cta-text { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .cta-arrow { width: 32px; height: 32px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; transition: background 0.15s, transform 0.2s; }
+  .resource-card:hover .cta-arrow { background: var(--blue); transform: translateX(3px); }
+
+  /* ── QUICK REFERENCE SECTION ── */
+  .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ref-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .ref-head { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .ref-head::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .ref-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .ref-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); line-height: 1.45; }
+  .ref-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blue-light); flex-shrink: 0; margin-top: 7px; }
+  .ref-item code { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--code-bg); padding: 1px 4px; border-radius: 3px; color: var(--navy-mid); }
+
+  /* ── TOPIC MAP ── */
+  .topic-map { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow); }
+  .topic-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 14px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; border: 1px solid transparent; text-decoration: none; color: var(--text-mid); font-size: 13px; transition: all 0.15s; }
+  .topic-row:hover { background: var(--sky); border-color: var(--border); color: var(--navy); }
+  .topic-num { font-family: 'DM Mono', monospace; font-size: 10px; background: var(--navy); color: white; padding: 2px 6px; border-radius: 3px; flex-shrink: 0; }
+  .topic-lec { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-light); flex-shrink: 0; }
+
+  /* ── EXAM TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tip-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .tip-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tip-icon { font-size: 18px; }
+  .tip-title { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--navy); }
+  .tip-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+  .tip-body strong { color: var(--text); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.4); text-align: center; padding: 24px; font-size: 12px; font-family: 'DM Mono', monospace; letter-spacing: 0.03em; }
+  footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .header-inner { padding: 12px 16px; }
+    .hero { padding: 52px 16px 44px; }
+    .container { padding: 0 16px 60px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div id="progress-bar"></div></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="header-badge">DSC 80</span>
+    <span class="header-title">Study Dashboard</span>
+    <span class="header-sub">UC San Diego · Practice &amp; Application of Data Science</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Practice &amp; Application of Data Science</p>
+    <h1 class="hero-title">DSC 80<br><span>Study Dashboard</span></h1>
+    <p class="hero-subtitle">Your central hub for all DSC 80 study materials — lecture notes and past exam practice in one place.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-num">19</span><span class="hero-stat-label">Lectures</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">33</span><span class="hero-stat-label">Questions</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">8</span><span class="hero-stat-label">Past Finals</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">120+</span><span class="hero-stat-label">Sub-parts</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">9</span><span class="hero-stat-label">Topics</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- MAIN RESOURCES -->
+  <div class="section-title">Study Materials</div>
+  <p class="section-desc">Open either resource to start studying. Both files are in the same folder as this dashboard.</p>
+
+  <div class="resource-grid">
+
+    <!-- Lecture Guide -->
+    <a class="resource-card" href="dsc80_lecture_guide.html">
+      <div class="card-top">
+        <span class="card-tag">Lecture Notes</span>
+        <div class="card-title">Lecture Study Guide</div>
+        <div class="card-subtitle">All 19 lectures · Detailed notes from your own materials</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Comprehensive notes for every lecture — key concepts, formulas, syntax-highlighted code examples, and exam question patterns drawn from 8 past finals.</p>
+        <div class="card-stats">
+          <div class="stat-chip"><span class="stat-chip-num">19</span> lectures</div>
+          <div class="stat-chip"><span class="stat-chip-num">9</span> topics</div>
+          <div class="stat-chip"><span class="stat-chip-num">120+</span> exam patterns</div>
+        </div>
+        <div class="card-topics">
+          <span class="topic-pill">Pandas</span>
+          <span class="topic-pill">Missingness</span>
+          <span class="topic-pill">Regex</span>
+          <span class="topic-pill">TF-IDF</span>
+          <span class="topic-pill">Regression</span>
+          <span class="topic-pill">CV &amp; Trees</span>
+          <span class="topic-pill">Evaluation</span>
+        </div>
+        <div class="card-cta">
+          <span class="cta-text">Open Lecture Guide →</span>
+          <div class="cta-arrow">→</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Final Exam -->
+    <a class="resource-card" href="dsc80_final_exam.html">
+      <div class="card-top">
+        <span class="card-tag">Practice Exam</span>
+        <div class="card-title">Comprehensive Final Exam</div>
+        <div class="card-subtitle">8 past finals · Collapsible answers · Score tracker</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">All questions from 8 past DSC 80 finals, reorganized by topic with collapsible answers, a floating score badge, and a reading progress bar.</p>
+        <div class="card-stats">
+          <div class="stat-chip"><span class="stat-chip-num">33</span> questions</div>
+          <div class="stat-chip"><span class="stat-chip-num">120+</span> sub-parts</div>
+          <div class="stat-chip"><span class="stat-chip-num">8</span> past finals</div>
+        </div>
+        <div class="card-topics">
+          <span class="topic-pill">WI24</span>
+          <span class="topic-pill">FA23</span>
+          <span class="topic-pill">SP24</span>
+          <span class="topic-pill">SP23</span>
+          <span class="topic-pill">WI23</span>
+          <span class="topic-pill">FA22</span>
+          <span class="topic-pill">SP22</span>
+          <span class="topic-pill">FA21</span>
+        </div>
+        <div class="card-cta">
+          <span class="cta-text">Open Practice Exam →</span>
+          <div class="cta-arrow">→</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- TOPIC MAP -->
+  <div class="section-title" style="margin-top:52px">Topic Map</div>
+  <p class="section-desc">Quick links to each exam topic — click to open the practice exam directly at that section.</p>
+
+  <div class="topic-map">
+    <div class="topic-map-grid">
+      <a class="topic-row" href="dsc80_final_exam.html#topic1"><span class="topic-num">T1</span> Pandas &amp; DataFrames <span class="topic-lec">Lec 2–4</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic2"><span class="topic-num">T2</span> Hypothesis &amp; Permutation Testing <span class="topic-lec">Lec 6</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic3"><span class="topic-num">T3</span> Missingness &amp; Imputation <span class="topic-lec">Lec 7–8</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic4"><span class="topic-num">T4</span> HTTP, HTML &amp; Web Scraping <span class="topic-lec">Lec 9–10</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic5"><span class="topic-num">T5</span> Regular Expressions <span class="topic-lec">Lec 11</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic6"><span class="topic-num">T6</span> Text Features &amp; NLP <span class="topic-lec">Lec 12</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic7"><span class="topic-num">T7</span> Linear Regression &amp; Feature Eng. <span class="topic-lec">Lec 13–15</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic8"><span class="topic-num">T8</span> Cross-Validation &amp; Decision Trees <span class="topic-lec">Lec 16–17</span></a>
+      <a class="topic-row" href="dsc80_final_exam.html#topic9"><span class="topic-num">T9</span> Classifier Evaluation &amp; Fairness <span class="topic-lec">Lec 18</span></a>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="section-title">Quick Reference</div>
+  <p class="section-desc">The most-tested formulas and patterns across all 8 past finals.</p>
+
+  <div class="ref-grid">
+
+    <div class="ref-card">
+      <div class="ref-head">Key Formulas</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div><code>TF-IDF = TF × log₂(N/df)</code></div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>cos(a,b) = a·b / (‖a‖‖b‖)</code></div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>RMSE = √(mean((y−ŷ)²))</code></div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>Precision = TP/(TP+FP)</code></div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>Recall = TP/(TP+FN)</code></div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Outer merge rows = |A| + |B| − |A∩B|</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Max mean after imputation = (1−m)μ + mM</div></li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-head">Missingness Rules</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div><strong>MCAR</strong> — unrelated to any variable. Safe to drop.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><strong>MAR</strong> — depends on another observed column.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><strong>NMAR</strong> — depends on the missing value itself.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><strong>MBD</strong> — perfectly predictable from another column.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Finding MAR does NOT rule out NMAR.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Mean imputation reduces variance. Probabilistic preserves it.</div></li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-head">GroupBy Cheatsheet</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.agg(f)</code> — one row per group (summary).</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.filter(f)</code> — keep/drop entire groups.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.transform(f)</code> — same row count, broadcast.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.idxmax()</code> → type matches the index type.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>pivot_table aggfunc doesn't matter when 1 value/cell.</div></li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-head">CV Arithmetic</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div>Total fits = # combos × k</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Training size/fit = N × (k−1) / k</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Sum(sizes) = combos × N × (k−1)</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>mean_test_score.shape[0]</code> = # combos</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>High bias = underfitting. High variance = overfitting.</div></li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-head">Regex Patterns</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div><code>\d{3}</code> — exactly 3 digits.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>[A-Z][a-z]*</code> — title case word.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>^...$</code> — anchored to full string.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>(group)?</code> — optional capturing group.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Unescaped <code>.</code> matches ANY char — use <code>\.</code> for literal dot.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>findall with group → returns only group contents.</div></li>
+      </ul>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-head">sklearn Golden Rules</div>
+      <ul class="ref-list">
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.fit()</code> only on training data — never on test data.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div><code>.transform()</code> on both train and test sets.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>OHE with intercept → drop one column (k−1 cols).</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Adding features always lowers training RMSE — not always better.</div></li>
+        <li class="ref-item"><span class="ref-dot"></span><div>Pipeline prevents leakage automatically.</div></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- EXAM TIPS -->
+  <div class="section-title">Exam Strategy</div>
+  <p class="section-desc">High-yield patterns observed across all 8 past finals.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">🎯</span><span class="tip-title">Filter Before Aggregating</span></div>
+      <div class="tip-body">Always filter rows <strong>before</strong> calling <code>.max()</code>, <code>.idxmax()</code>, or <code>.mean()</code>. <code>df["Math"].max()</code> returns the global max across all years — wrong if the question asks for a specific year.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">🔍</span><span class="tip-title">Read Missingness Carefully</span></div>
+      <div class="tip-body">Distinguish <strong>MBD</strong> (deterministic, perfectly predictable) from <strong>MAR</strong> (probabilistic, depends on another column). A non-significant permutation test never proves MCAR — it just fails to find MAR.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">⚠️</span><span class="tip-title">Regex Escape Traps</span></div>
+      <div class="tip-body">Unescaped <code>.</code> matches <em>any</em> character. In <code>\d+.\d+</code>, the dot will match punctuation, not just a decimal point. Always use <code>\.</code> for a literal dot in numeric patterns.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">📐</span><span class="tip-title">Algebra on Confusion Matrices</span></div>
+      <div class="tip-body">Precision/recall questions often require solving two equations simultaneously. Set up the formulas first, then substitute: <code>TP/(TP+FP)</code> and <code>TP/(TP+FN)</code>. Multiply through to clear fractions before solving.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">🔄</span><span class="tip-title">Identify the Test Type</span></div>
+      <div class="tip-body">If simulation code calls <code>.sample(n, replace=False)</code> on the whole DataFrame → <strong>Standard HT</strong>. If it shuffles a column → <strong>Permutation test</strong>. Then check which direction the p-value accumulates to identify H₁.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-header"><span class="tip-icon">🌳</span><span class="tip-title">Entropy Symmetry</span></div>
+      <div class="tip-body">Nodes with <strong>complementary</strong> class proportions (e.g., 1/3 and 2/3) have <em>identical entropy</em>. A pure node (all one class) has entropy = 0 — always the minimum. Use this to quickly eliminate wrong options in tree split questions.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  DSC 80 Study Dashboard &nbsp;·&nbsp; <a href="https://dsc80.com">dsc80.com</a> &nbsp;·&nbsp; <a href="https://practice.dsc80.com">practice.dsc80.com</a> &nbsp;·&nbsp; UC San Diego
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const st = document.documentElement.scrollTop;
+  const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress-bar').style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+});
+</script>
+</body>
+</html>
